@@ -33,12 +33,21 @@
 
       <main id="inicio">
         <section class="welcome-row">
-          <div>
+          <div class="hero-copy">
             <p class="eyebrow"><span id="date-stamp"></span> <span class="live-dot"></span> PANEL PERSONAL</p>
             <h1>Una visión clara<br class="mobile-break" /> de tus mercados.</h1>
             <p class="lead">Cotizaciones, referencias y alertas reunidas en un solo lugar.</p>
+            <div class="hero-actions">
+              <button class="primary-button" id="add-asset" type="button"><span>＋</span> Añadir activo</button>
+              <span class="hero-hint"><i></i> Tu seguimiento, siempre a mano</span>
+            </div>
           </div>
-          <button class="primary-button" id="add-asset" type="button"><span>＋</span> Añadir activo</button>
+          <aside class="hero-visual" aria-label="Resumen de seguimiento">
+            <div class="hero-visual-head"><span class="hero-visual-dot"></span> ACTIVOS EN SEGUIMIENTO</div>
+            <div class="hero-visual-value"><strong id="hero-asset-count">21</strong><span>activos<br />monitorizados</span></div>
+            <div class="hero-tags"><span>Fondos</span><span>Metales</span><span>Cripto</span></div>
+            <span class="hero-visual-orbit" aria-hidden="true"></span>
+          </aside>
         </section>
 
         <section class="notice" aria-label="Cobertura de datos">
@@ -128,4 +137,5 @@
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
   </body>
 </html>
+
 
