@@ -1,55 +1,313 @@
 const defaultAssets = [
-  {id:'aapl',name:'Apple',symbol:'AAPL',category:'Acciones',currency:'USD'},
-  {id:'msft',name:'Microsoft',symbol:'MSFT',category:'Acciones',currency:'USD'},
-  {id:'nvda',name:'NVIDIA',symbol:'NVDA',category:'Acciones',currency:'USD'},
-  {id:'vuaa',name:'Vanguard S&P 500',symbol:'IE00BFMXXD54',category:'Fondos y ETF',currency:'EUR'},
-  {id:'iwda',name:'iShares MSCI World',symbol:'IE00B4L5Y983',category:'Fondos y ETF',currency:'EUR'},
-  {id:'vfea',name:'Vanguard Emergentes',symbol:'IE00BK5BR733',category:'Fondos y ETF',currency:'EUR'},
-  {id:'veua',name:'Vanguard Europa',symbol:'IE00BK5BQX27',category:'Fondos y ETF',currency:'EUR'},
-  {id:'vjpa',name:'Vanguard Japón',symbol:'IE00BFMXYX26',category:'Fondos y ETF',currency:'EUR'},
-  {id:'btc',name:'Bitcoin',symbol:'BTC/USD',category:'Cripto',currency:'USD'},
-  {id:'btc-eur',name:'Bitcoin',symbol:'BTC/EUR',category:'Cripto',currency:'EUR'},
-  {id:'eth-usd',name:'Ethereum',symbol:'ETH/USD',category:'Cripto',currency:'USD'},
-  {id:'eth-eur',name:'Ethereum',symbol:'ETH/EUR',category:'Cripto',currency:'EUR'},
-  {id:'xauusd',name:'Oro spot',symbol:'XAU/USD',category:'Metales',currency:'USD'},
-  {id:'xau eur',name:'Oro · kilogramo',symbol:'XAU · EUR/kg',category:'Metales',currency:'EUR/kg'},
-  {id:'xagusd',name:'Plata spot',symbol:'XAG/USD',category:'Metales',currency:'USD'},
-  {id:'xag eur',name:'Plata · kilogramo',symbol:'XAG · EUR/kg',category:'Metales',currency:'EUR/kg'},
-  {id:'spx',name:'S&P 500',symbol:'S&P 500',category:'Índices',currency:'USD'},
-  {id:'nasdaq',name:'Nasdaq Composite',symbol:'NASDAQ',category:'Índices',currency:'USD'},
-  {id:'ibex',name:'IBEX 35',symbol:'IBEX 35',category:'Índices',currency:'EUR'},
-  {id:'stoxx',name:'Euro Stoxx 50',symbol:'EURO STOXX 50',category:'Índices',currency:'EUR'},
-  {id:'eurusd',name:'Euro / dólar',symbol:'EUR/USD',category:'Divisas',currency:'USD'}
+  { id: 'aapl', name: 'Apple', symbol: 'AAPL', category: 'Acciones', currency: 'USD' },
+  { id: 'msft', name: 'Microsoft', symbol: 'MSFT', category: 'Acciones', currency: 'USD' },
+  { id: 'nvda', name: 'NVIDIA', symbol: 'NVDA', category: 'Acciones', currency: 'USD' },
+  { id: 'vuaa', name: 'Vanguard S&P 500', symbol: 'IE00BFMXXD54', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'iwda', name: 'iShares MSCI World', symbol: 'IE00B4L5Y983', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'vfea', name: 'Vanguard Emergentes', symbol: 'IE00BK5BR733', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'veua', name: 'Vanguard Europa', symbol: 'IE00BK5BQX27', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'vjpa', name: 'Vanguard Japón', symbol: 'IE00BFMXYX26', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'btc', name: 'Bitcoin', symbol: 'BTC/USD', category: 'Cripto', currency: 'USD' },
+  { id: 'btc-eur', name: 'Bitcoin', symbol: 'BTC/EUR', category: 'Cripto', currency: 'EUR' },
+  { id: 'eth-usd', name: 'Ethereum', symbol: 'ETH/USD', category: 'Cripto', currency: 'USD' },
+  { id: 'eth-eur', name: 'Ethereum', symbol: 'ETH/EUR', category: 'Cripto', currency: 'EUR' },
+  { id: 'xauusd', name: 'Oro spot', symbol: 'XAU/USD', category: 'Metales', currency: 'USD' },
+  { id: 'xau eur', name: 'Oro · kilogramo', symbol: 'XAU · EUR/kg', category: 'Metales', currency: 'EUR/kg' },
+  { id: 'xagusd', name: 'Plata spot', symbol: 'XAG/USD', category: 'Metales', currency: 'USD' },
+  { id: 'xag eur', name: 'Plata · kilogramo', symbol: 'XAG · EUR/kg', category: 'Metales', currency: 'EUR/kg' },
+  { id: 'spx', name: 'S&P 500', symbol: 'S&P 500', category: 'Índices', currency: 'USD' },
+  { id: 'nasdaq', name: 'Nasdaq Composite', symbol: 'NASDAQ', category: 'Índices', currency: 'USD' },
+  { id: 'ibex', name: 'IBEX 35', symbol: 'IBEX 35', category: 'Índices', currency: 'EUR' },
+  { id: 'stoxx', name: 'Euro Stoxx 50', symbol: 'EURO STOXX 50', category: 'Índices', currency: 'EUR' },
+  { id: 'eurusd', name: 'Euro / dólar', symbol: 'EUR/USD', category: 'Divisas', currency: 'USD' },
 ];
-const initialMarkets=[['S&P 500','spx','USD'],['Nasdaq Composite','nasdaq','USD'],['IBEX 35','ibex','EUR'],['Euro Stoxx 50','stoxx','EUR']];
-const categoryOrder=['Acciones','Fondos y ETF','Cripto','Metales','Índices','Divisas','Otros'];
-const marketQuoteCurrencies={aapl:'USD',msft:'USD',nvda:'USD',vuaa:'EUR',iwda:'EUR',vfea:'EUR',veua:'EUR',vjpa:'EUR',spx:'USD',nasdaq:'USD',ibex:'EUR',stoxx:'EUR',eurusd:'USD'};
-let assets=read('mercurio-assets',defaultAssets);
-for(const asset of defaultAssets)if(!assets.some(saved=>saved.id===asset.id)&&['btc-eur','eth-usd','eth-eur'].includes(asset.id))assets.push(asset);
-let alertRules=read('mercurio-alerts',{});
-let activeFilter='Todos';
-let editingAsset=null;
-const liveQuotes={};
-const formatPrice=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:n<10?4:2}).format(n);
-function updateAssetPrices(){document.querySelectorAll('.asset-row[data-id]').forEach(row=>{const quote=liveQuotes[row.dataset.id];if(!quote)return;row.querySelector('.asset-price').innerHTML=formatPrice(quote.price)+'<span class="asset-currency">'+esc(quote.currency)+' · '+esc(quote.source)+'</span>';const delta=row.querySelector('.delta-pending');if(Number.isFinite(quote.changePercent)){const positive=quote.changePercent>=0;delta.textContent=(positive?'▲ ':'▼ ')+Math.abs(quote.changePercent).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';delta.classList.toggle('delta-up',positive);delta.classList.toggle('delta-down',!positive)}else{delta.textContent='en directo';delta.classList.add('live-quote')}});renderMarkets()}
-async function loadMetal(id,code,currency){try{const r=await fetch(`https://api.gold-api.com/price/${code}/${currency}`,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();let price=Number(d.price);if(!Number.isFinite(price))throw Error();const displayCurrency=id.includes('eur')?'EUR/kg':currency;if(id.includes('eur'))price*=32.1507465686;liveQuotes[id]={price,currency:displayCurrency,source:'spot · 30 s'};updateAssetPrices()}catch{}}
-async function loadMarketQuotes(){try{const ids=Object.keys(marketQuoteCurrencies);const response=await fetch('/api/quotes?symbols='+encodeURIComponent(ids.join(',')),{cache:'no-store'});if(!response.ok)throw Error('Fuente no disponible');const data=await response.json();for(const [id,quote] of Object.entries(data.quotes||{})){if(!quote||!Number.isFinite(Number(quote.price)))continue;const time=quote.timestamp?new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Madrid'}).format(new Date(Number(quote.timestamp)*1000)):'n/d';liveQuotes[id]={price:Number(quote.price),currency:quote.currency,changePercent:Number.isFinite(Number(quote.changePercent))?Number(quote.changePercent):null,source:'Yahoo Finance · '+time}}updateAssetPrices()}catch{}}function connectMarketQuotes(){loadMarketQuotes();setInterval(loadMarketQuotes,60000)}
-function connectLiveSources(){[['xauusd','XAU','USD'],['xau eur','XAU','EUR'],['xagusd','XAG','USD'],['xag eur','XAG','EUR']].forEach(x=>loadMetal(...x));setInterval(()=>[['xauusd','XAU','USD'],['xau eur','XAU','EUR'],['xagusd','XAG','USD'],['xag eur','XAG','EUR']].forEach(x=>loadMetal(...x)),30000);try{const ws=new WebSocket('wss://ws-feed.exchange.coinbase.com');ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD','BTC-EUR','ETH-USD','ETH-EUR'],channels:['ticker']}));ws.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='ticker'&&['BTC-USD','BTC-EUR','ETH-USD','ETH-EUR'].includes(d.product_id)){const id=({'BTC-USD':'btc','BTC-EUR':'btc-eur','ETH-USD':'eth-usd','ETH-EUR':'eth-eur'})[d.product_id];liveQuotes[id]={price:Number(d.price),currency:d.product_id.slice(-3),source:'Coinbase · directo'};updateAssetPrices()}}}catch{}}
-const $=s=>document.querySelector(s);
-function read(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
-function persist(){localStorage.setItem('mercurio-assets',JSON.stringify(assets));localStorage.setItem('mercurio-alerts',JSON.stringify(alertRules))}
-function esc(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function initials(asset){return asset.symbol.replace(/[^A-Za-z0-9]/g,'').slice(0,4).toUpperCase()||'•'}
-function renderMarkets(){$('#index-grid').innerHTML=initialMarkets.map(([name,id,currency])=>{const quote=liveQuotes[id];const change=Number(quote?.changePercent);const hasChange=Number.isFinite(change);const trend=hasChange?(change>=0?'delta-up':'delta-down'):'delta-pending';const delta=hasChange?(change>=0?'▲ ':'▼ ')+Math.abs(change).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+'%':'n/d';return `<article class="index-card"><span>${esc(name)}</span><strong>${quote?formatPrice(quote.price):'n/d'} <em>${esc(quote?.currency||currency)} · ${esc(quote?.source||'fuente pendiente')}</em></strong><small class="${trend}">${delta}</small></article>`}).join('')}
-function renderFilters(){const cats=['Todos',...categoryOrder.filter(category=>assets.some(asset=>asset.category===category))];$('#filters').innerHTML=cats.map(cat=>`<button class="filter-chip ${activeFilter===cat?'active':''}" type="button" data-filter="${esc(cat)}">${esc(cat)}</button>`).join('');$('#filters').querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;renderFilters();renderAssets()}))}
-function renderAssets(){const q=$('#search').value.trim().toLocaleLowerCase('es');const matched=assets.filter(asset=>(activeFilter==='Todos'||asset.category===activeFilter)&&`${asset.name} ${asset.symbol} ${asset.category}`.toLocaleLowerCase('es').includes(q));$('#visible-count').textContent=matched.length;$('#asset-count').textContent=assets.length;$('#hero-asset-count').textContent=assets.length;$('#alert-count').textContent=Object.values(alertRules).filter(rule=>rule&&Object.keys(rule).some(key=>key.endsWith('-on')&&rule[key])).length;const board=$('#asset-board');const groups=categoryOrder.map(category=>[category,matched.filter(asset=>asset.category===category)]).filter(([,items])=>items.length);board.innerHTML=groups.map(([category,items])=>`<article class='asset-group'><div class='group-heading'><span class='group-title'><i class='category-icon'>${categoryGlyph(category)}</i>${esc(category)}</span><span class='group-total'>${items.length} ${items.length===1?'activo':'activos'}</span></div>${items.map(asset=>{const hasQuote=Object.hasOwn(marketQuoteCurrencies,asset.id);const currency=marketQuoteCurrencies[asset.id]||asset.currency||'—';return `<div class='asset-row ${hasQuote?'quote-live-row':''}' data-id='${esc(asset.id)}'><div class='asset-main'><span class='asset-symbol-icon'>${esc(initials(asset))}</span><span class='asset-name-wrap'><span class='asset-name'>${esc(asset.name)}</span><span class='asset-symbol'>${esc(asset.symbol)}</span></span></div><div class='asset-price'>n/d<span class='asset-currency'>${esc(currency)} · ${hasQuote?'cargando':'sin fuente'}</span></div><div class='delta-pending'>—</div><button class='row-alert' type='button' aria-label='Configurar alerta para ${esc(asset.name)}' data-alert='${esc(asset.id)}'>⌁</button></div>`}).join('')}</article>`).join('');renderTvCharts();updateAssetPrices();$('#empty-state').classList.toggle('hidden',matched.length>0);board.classList.toggle('hidden',matched.length===0);board.querySelectorAll('[data-alert]').forEach(btn=>btn.addEventListener('click',()=>openAlert(btn.dataset.alert)));}
-function openTradingView(symbol){const dialog=$('#tv-dialog');const frame=$('#tv-frame');$('#tv-symbol').textContent=symbol;frame.src='https://www.tradingview.com/widgetembed/?symbol='+encodeURIComponent(symbol)+'&interval=D&theme=light&locale=es&hide_top_toolbar=1&allow_symbol_change=0&saveimage=0';dialog.showModal()}
-function renderTvCharts(){const section=$('#tv-charts');if(section){section.innerHTML='';section.classList.add('hidden')}}function categoryGlyph(category){return ({'Acciones':'↗','Fondos y ETF':'◧','Cripto':'₿','Metales':'◌','Índices':'⌁','Divisas':'⇄','Otros':'◈'})[category]||'◈'}
-function openAlert(id){editingAsset=assets.find(a=>a.id===id);if(!editingAsset)return;$('#alert-asset-name').textContent=`${editingAsset.name} · ${editingAsset.symbol}`;const rule=alertRules[id]||{};const form=$('#alert-form');for(const key of ['below','above','down','up']){form.elements[`${key}-on`].checked=Boolean(rule[`${key}-on`]);form.elements[key].value=rule[key]??''}$('#alert-dialog').showModal()}
-function saveAsset(event){event.preventDefault();const form=$('#asset-form');const data=new FormData(form);const asset={id:`custom-${Date.now()}`,name:data.get('name').trim(),symbol:data.get('symbol').trim().toUpperCase(),category:data.get('category'),currency:(data.get('currency')||'').trim().toUpperCase()};assets.push(asset);persist();$('#asset-dialog').close();form.reset();form.elements.currency.value='EUR';renderFilters();renderAssets()}
-function saveAlert(event){event.preventDefault();if(!editingAsset)return;const form=$('#alert-form');const rule={};for(const key of ['below','above','down','up']){const on=form.elements[`${key}-on`].checked;const value=form.elements[key].value.trim();if(on&&value!=='')rule[`${key}-on`]=true,rule[key]=Number(value)}if(Object.keys(rule).length)alertRules[editingAsset.id]=rule;else delete alertRules[editingAsset.id];persist();$('#alert-dialog').close();renderAssets()}
-function openInfo(){ $('#info-dialog').showModal() }
-$('#add-asset').addEventListener('click',()=>$('#asset-dialog').showModal());$('#mobile-add').addEventListener('click',()=>$('#asset-dialog').showModal());$('#asset-form').addEventListener('submit',saveAsset);$('#alert-form').addEventListener('submit',saveAlert);$('#search').addEventListener('input',renderAssets);$('#data-info').addEventListener('click',openInfo);$('#alert-guide').addEventListener('click',openInfo);$('#settings-button').addEventListener('click',openInfo);$('#clear-alert').addEventListener('click',()=>{if(!editingAsset)return;delete alertRules[editingAsset.id];persist();$('#alert-dialog').close();renderAssets()});document.querySelectorAll('.close-button').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
-$('#date-stamp').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Madrid'}).format(new Date()).toLocaleUpperCase('es-ES');renderMarkets();renderFilters();renderAssets();connectLiveSources();connectMarketQuotes();
+const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq', 'USD'], ['IBEX 35', 'ibex', 'EUR'], ['Euro Stoxx 50', 'stoxx', 'EUR']];
+const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
+const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', vuaa: 'EUR', iwda: 'EUR', vfea: 'EUR', veua: 'EUR', vjpa: 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
+const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Oro API', 'xau eur': 'Oro API', xagusd: 'Oro API', 'xag eur': 'Oro API' };
+const $ = (selector) => document.querySelector(selector);
+let assets = read('mercurio-assets', defaultAssets);
+for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id) && ['btc-eur', 'eth-usd', 'eth-eur'].includes(asset.id)) assets.push(asset);
+let alertRules = read('mercurio-alerts', {});
+let alertState = read('mercurio-alert-state', {});
+let activeFilter = 'Todos';
+let editingAsset = null;
+let marketRequestFinished = false;
+const liveQuotes = {};
+const formatPrice = (value) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: value < 10 ? 4 : 2 }).format(value);
 
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function persist() {
+  localStorage.setItem('mercurio-assets', JSON.stringify(assets));
+  localStorage.setItem('mercurio-alerts', JSON.stringify(alertRules));
+  localStorage.setItem('mercurio-alert-state', JSON.stringify(alertState));
+}
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+}
+function initials(asset) { return asset.symbol.replace(/[^A-Za-z0-9]/g, '').slice(0, 4).toUpperCase() || '•'; }
+function pct(value) {
+  if (!Number.isFinite(value)) return '<b class="delta-pending">n/d</b>';
+  const positive = value >= 0;
+  const sign = positive ? '▲' : '▼';
+  return `<b class="${positive ? 'delta-up' : 'delta-down'}" aria-label="${positive ? 'Subida' : 'Bajada'} ${Math.abs(value).toFixed(2)} por ciento">${sign} ${Math.abs(value).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</b>`;
+}
+function setQuote(id, quote) {
+  liveQuotes[id] = { ...quote, receivedAt: Date.now() };
+  evaluateAlerts(id, liveQuotes[id]);
+  updateAssetPrices();
+  updateSourceStatus();
+}
+function updateSourceStatus() {
+  const fresh = Object.entries(liveQuotes).filter(([, quote]) => Date.now() - quote.receivedAt < 120000).length;
+  const pill = $('#source-status');
+  if (!pill) return;
+  pill.classList.toggle('is-online', fresh > 0);
+  pill.classList.toggle('is-pending', fresh === 0);
+  pill.setAttribute('aria-label', fresh ? `${fresh} símbolos consultados recientemente` : 'Esperando cotizaciones');
+  pill.querySelector('span').textContent = fresh ? `${fresh} símbolos consultados` : 'Conectando fuentes';
+  const stamp = $('#market-updated');
+  if (stamp && fresh) {
+    const latest = Math.max(...Object.values(liveQuotes).map((quote) => quote.receivedAt));
+    stamp.textContent = `Consulta ${new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(latest)}`;
+  }
+}
+function updateAssetPrices() {
+  document.querySelectorAll('.asset-row[data-id]').forEach((row) => {
+    const quote = liveQuotes[row.dataset.id];
+    const price = row.querySelector('.asset-price');
+    const periods = row.querySelectorAll('[data-period]');
+    if (!quote) {
+      if (marketRequestFinished && sourceNames[row.dataset.id]) {
+        price.innerHTML = `n/d<span class="asset-currency">${esc(assets.find((asset) => asset.id === row.dataset.id)?.currency || '—')} · fuente sin dato</span>`;
+      }
+      return;
+    }
+    price.innerHTML = `${formatPrice(quote.price)}<span class="asset-currency">${esc(quote.currency)} · ${esc(quote.source)}</span>`;
+    periods.forEach((cell) => {
+      const key = { '1D': 'changePercent', '1S': 'changeWeekPercent', YTD: 'changeYtdPercent' }[cell.dataset.period];
+      cell.innerHTML = `<small>${cell.dataset.period}</small>${pct(quote[key])}`;
+    });
+  });
+  renderMarkets();
+}
+async function loadMetal(id, code, currency) {
+  try {
+    const response = await fetch(`https://api.gold-api.com/price/${code}/${currency}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Fuente no disponible');
+    const data = await response.json();
+    let price = Number(data.price);
+    if (!Number.isFinite(price)) throw new Error('Precio inválido');
+    const isKilogram = id.includes('eur');
+    if (isKilogram) price *= 32.1507465686;
+    setQuote(id, { price, currency: isKilogram ? 'EUR/kg' : currency, source: `Oro API · ${new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date())}` });
+  } catch {
+    if (!liveQuotes[id]) markQuoteUnavailable(id);
+  }
+}
+function markQuoteUnavailable(id) {
+  const row = document.querySelector(`.asset-row[data-id="${CSS.escape(id)}"]`);
+  if (!row) return;
+  const price = row.querySelector('.asset-price');
+  if (!liveQuotes[id] && marketRequestFinished) price.innerHTML = `n/d<span class="asset-currency">${esc(assets.find((asset) => asset.id === id)?.currency || '—')} · fuente no disponible</span>`;
+}
+async function loadMarketQuotes() {
+  try {
+    const ids = Object.keys(marketQuoteCurrencies);
+    const response = await fetch(`/api/quotes?symbols=${encodeURIComponent(ids.join(','))}`, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Fuente no disponible');
+    const data = await response.json();
+    for (const [id, quote] of Object.entries(data.quotes || {})) {
+      if (!quote || !Number.isFinite(Number(quote.price))) continue;
+      const time = quote.timestamp ? new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date(Number(quote.timestamp) * 1000)) : 'n/d';
+      setQuote(id, {
+        price: Number(quote.price), currency: quote.currency,
+        changePercent: Number.isFinite(quote.changePercent) ? quote.changePercent : null,
+        changeWeekPercent: Number.isFinite(quote.changeWeekPercent) ? quote.changeWeekPercent : null,
+        changeYtdPercent: Number.isFinite(quote.changeYtdPercent) ? quote.changeYtdPercent : null,
+        source: `Yahoo Finance · ${time}`,
+      });
+    }
+  } catch { /* Keep the last known quote visible; its timestamp identifies its age. */ }
+  finally { marketRequestFinished = true; updateAssetPrices(); }
+}
+function connectMarketQuotes() { loadMarketQuotes(); setInterval(loadMarketQuotes, 60000); }
+function connectLiveSources() {
+  const metals = [['xauusd', 'XAU', 'USD'], ['xau eur', 'XAU', 'EUR'], ['xagusd', 'XAG', 'USD'], ['xag eur', 'XAG', 'EUR']];
+  metals.forEach((item) => loadMetal(...item));
+  setInterval(() => metals.forEach((item) => loadMetal(...item)), 30000);
+  let retryDelay = 1000;
+  const connectCoinbase = () => {
+    const socket = new WebSocket('wss://ws-feed.exchange.coinbase.com');
+    socket.onopen = () => {
+      retryDelay = 1000;
+      socket.send(JSON.stringify({ type: 'subscribe', product_ids: ['BTC-USD', 'BTC-EUR', 'ETH-USD', 'ETH-EUR'], channels: ['ticker'] }));
+    };
+    socket.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.type !== 'ticker' || !Number.isFinite(Number(data.price))) return;
+        const id = ({ 'BTC-USD': 'btc', 'BTC-EUR': 'btc-eur', 'ETH-USD': 'eth-usd', 'ETH-EUR': 'eth-eur' })[data.product_id];
+        if (!id) return;
+        const open = Number(data.open_24h);
+        setQuote(id, { price: Number(data.price), currency: data.product_id.slice(-3), changePercent: open > 0 ? (Number(data.price) / open - 1) * 100 : null, source: 'Coinbase · en directo' });
+      } catch { /* Ignore malformed feed messages and keep the last good quote. */ }
+    };
+    socket.onclose = () => {
+      window.setTimeout(connectCoinbase, retryDelay);
+      retryDelay = Math.min(retryDelay * 2, 30000);
+    };
+    socket.onerror = () => socket.close();
+  };
+  try { connectCoinbase(); } catch { /* WebSocket can be unavailable in restricted browsers. */ }
+}
+function renderMarkets() {
+  $('#index-grid').innerHTML = initialMarkets.map(([name, id, currency]) => {
+    const quote = liveQuotes[id];
+    return `<article class="index-card"><span>${esc(name)}</span><strong>${quote ? formatPrice(quote.price) : 'n/d'} <em>${esc(quote?.currency || currency)} · ${esc(quote?.source || (marketRequestFinished ? 'fuente sin dato' : 'consultando'))}</em></strong><small>${quote ? pct(quote.changePercent) : '<b class="delta-pending">n/d</b>'}</small></article>`;
+  }).join('');
+}
+function renderFilters() {
+  const categories = ['Todos', ...categoryOrder.filter((category) => assets.some((asset) => asset.category === category))];
+  $('#filters').innerHTML = categories.map((category) => `<button class="filter-chip ${activeFilter === category ? 'active' : ''}" type="button" data-filter="${esc(category)}">${esc(category)}</button>`).join('');
+  $('#filters').querySelectorAll('[data-filter]').forEach((button) => button.addEventListener('click', () => { activeFilter = button.dataset.filter; renderFilters(); renderAssets(); }));
+}
+function categoryGlyph(category) { return ({ Acciones: '↗', 'Fondos y ETF': '◧', Cripto: '₿', Metales: '◌', Índices: '⌁', Divisas: '⇄', Otros: '◈' })[category] || '◈'; }
+function renderAssets() {
+  const query = $('#search').value.trim().toLocaleLowerCase('es');
+  const matched = assets.filter((asset) => (activeFilter === 'Todos' || asset.category === activeFilter) && `${asset.name} ${asset.symbol} ${asset.category}`.toLocaleLowerCase('es').includes(query));
+  $('#visible-count').textContent = matched.length;
+  $('#asset-count').textContent = assets.length;
+  $('#hero-asset-count').textContent = assets.length;
+  $('#alert-count').textContent = Object.values(alertRules).filter((rule) => rule && Object.keys(rule).some((key) => key.endsWith('-on') && rule[key])).length;
+  const board = $('#asset-board');
+  const groups = categoryOrder.map((category) => [category, matched.filter((asset) => asset.category === category)]).filter(([, items]) => items.length);
+  board.innerHTML = groups.map(([category, items]) => `<article class="asset-group"><div class="group-heading"><span class="group-title"><i class="category-icon">${categoryGlyph(category)}</i>${esc(category)}</span><span class="group-total">${items.length} ${items.length === 1 ? 'activo' : 'activos'}</span></div><div class="asset-table-head" aria-hidden="true"><span>Activo</span><span>Precio</span><span>Variación</span><span></span></div>${items.map((asset) => {
+    const source = sourceNames[asset.id];
+    const quote = liveQuotes[asset.id];
+    const status = quote ? quote.source : source ? (marketRequestFinished ? 'fuente sin dato' : 'consultando') : 'fuente pendiente';
+    return `<div class="asset-row" data-id="${esc(asset.id)}"><div class="asset-main"><span class="asset-symbol-icon">${esc(initials(asset))}</span><span class="asset-name-wrap"><span class="asset-name">${esc(asset.name)}</span><span class="asset-symbol">${esc(asset.symbol)}</span></span></div><div class="asset-price">${quote ? formatPrice(quote.price) : 'n/d'}<span class="asset-currency">${esc(quote?.currency || asset.currency || '—')} · ${esc(status)}</span></div><div class="asset-changes"><span data-period="1D"><small>1D</small>${pct(quote?.changePercent)}</span><span data-period="1S"><small>1S</small>${pct(quote?.changeWeekPercent)}</span><span data-period="YTD"><small>YTD</small>${pct(quote?.changeYtdPercent)}</span></div><button class="row-alert" type="button" aria-label="Configurar alerta para ${esc(asset.name)}" data-alert="${esc(asset.id)}">⌁</button></div>`;
+  }).join('')}</article>`).join('');
+  $('#empty-state').classList.toggle('hidden', matched.length > 0);
+  board.classList.toggle('hidden', matched.length === 0);
+  board.querySelectorAll('[data-alert]').forEach((button) => button.addEventListener('click', () => openAlert(button.dataset.alert)));
+  updateAssetPrices();
+}
+function openTradingView(symbol) {
+  const dialog = $('#tv-dialog');
+  $('#tv-symbol').textContent = symbol;
+  $('#tv-frame').src = `https://www.tradingview.com/widgetembed/?symbol=${encodeURIComponent(symbol)}&interval=D&theme=light&locale=es&hide_top_toolbar=1&allow_symbol_change=0&saveimage=0`;
+  dialog.showModal();
+}
+function renderTvCharts() { const section = $('#tv-charts'); if (section) { section.innerHTML = ''; section.classList.add('hidden'); } }
+function openAlert(id) {
+  editingAsset = assets.find((asset) => asset.id === id);
+  if (!editingAsset) return;
+  $('#alert-asset-name').textContent = `${editingAsset.name} · ${editingAsset.symbol}`;
+  const rule = alertRules[id] || {};
+  const form = $('#alert-form');
+  for (const key of ['below', 'above', 'down', 'up']) {
+    form.elements[`${key}-on`].checked = Boolean(rule[`${key}-on`]);
+    form.elements[key].value = rule[key] ?? '';
+  }
+  $('#alert-dialog').showModal();
+}
+function toast(message) {
+  const region = $('#toast-region');
+  region.textContent = message;
+  region.classList.add('visible');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => region.classList.remove('visible'), 6000);
+}
+function sendAlert(asset, message) {
+  toast(message);
+  if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(`Mercurio · ${asset.name}`, { body: message, icon: './icon.svg', tag: `mercurio-${asset.id}` }); } catch { /* In-page alert remains visible. */ }
+  }
+}
+function evaluateAlerts(id, quote) {
+  const rule = alertRules[id];
+  if (!rule) return;
+  const asset = assets.find((item) => item.id === id);
+  if (!asset) return;
+  const checks = [
+    ['below', Number.isFinite(quote.price) && Number.isFinite(rule.below) && quote.price <= rule.below, `ha bajado de ${formatPrice(rule.below)} ${quote.currency}`],
+    ['above', Number.isFinite(quote.price) && Number.isFinite(rule.above) && quote.price >= rule.above, `ha superado ${formatPrice(rule.above)} ${quote.currency}`],
+    ['down', Number.isFinite(quote.changePercent) && Number.isFinite(rule.down) && quote.changePercent <= -rule.down, `cae ${Math.abs(quote.changePercent).toFixed(2)}% en 24 h`],
+    ['up', Number.isFinite(quote.changePercent) && Number.isFinite(rule.up) && quote.changePercent >= rule.up, `sube ${quote.changePercent.toFixed(2)}% en 24 h`],
+  ];
+  for (const [key, active, detail] of checks) {
+    const stateKey = `${id}:${key}`;
+    if (active && !alertState[stateKey]) sendAlert(asset, `${asset.name} ${detail}.`);
+    alertState[stateKey] = active;
+  }
+  persist();
+}
+function saveAsset(event) {
+  event.preventDefault();
+  const form = $('#asset-form');
+  const data = new FormData(form);
+  const asset = { id: `custom-${Date.now()}`, name: data.get('name').trim(), symbol: data.get('symbol').trim().toUpperCase(), category: data.get('category'), currency: (data.get('currency') || '').trim().toUpperCase() };
+  assets.push(asset);
+  persist();
+  $('#asset-dialog').close();
+  form.reset();
+  form.elements.currency.value = 'EUR';
+  renderFilters();
+  renderAssets();
+}
+async function saveAlert(event) {
+  event.preventDefault();
+  if (!editingAsset) return;
+  const form = $('#alert-form');
+  const rule = {};
+  for (const key of ['below', 'above', 'down', 'up']) {
+    const enabled = form.elements[`${key}-on`].checked;
+    const value = form.elements[key].value.trim();
+    if (enabled && value !== '' && Number(value) >= 0) { rule[`${key}-on`] = true; rule[key] = Number(value); }
+  }
+  if (Object.keys(rule).length) alertRules[editingAsset.id] = rule;
+  else delete alertRules[editingAsset.id];
+  for (const key of Object.keys(alertState)) if (key.startsWith(`${editingAsset.id}:`)) delete alertState[key];
+  persist();
+  if (Object.keys(rule).length && 'Notification' in window && Notification.permission === 'default') {
+    try { await Notification.requestPermission(); } catch { /* In-page alerts do not require permission. */ }
+  }
+  $('#alert-dialog').close();
+  renderAssets();
+  toast(Object.keys(rule).length ? 'Reglas guardadas. Se comprobarán mientras el panel permanezca abierto.' : 'No hay reglas activas para este activo.');
+}
+function openInfo() { $('#info-dialog').showModal(); }
+function jumpToAlerts() {
+  $('#watchlist-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.setTimeout(() => document.querySelector('.row-alert')?.focus(), 350);
+}
 
+$('#add-asset').addEventListener('click', () => $('#asset-dialog').showModal());
+$('#mobile-add').addEventListener('click', () => $('#asset-dialog').showModal());
+$('#asset-form').addEventListener('submit', saveAsset);
+$('#alert-form').addEventListener('submit', saveAlert);
+$('#search').addEventListener('input', renderAssets);
+$('#data-info').addEventListener('click', openInfo);
+$('#alert-guide').addEventListener('click', jumpToAlerts);
+$('#mobile-alerts').addEventListener('click', jumpToAlerts);
+$('#settings-button').addEventListener('click', openInfo);
+$('#clear-alert').addEventListener('click', () => {
+  if (!editingAsset) return;
+  delete alertRules[editingAsset.id];
+  for (const key of Object.keys(alertState)) if (key.startsWith(`${editingAsset.id}:`)) delete alertState[key];
+  persist();
+  $('#alert-dialog').close();
+  renderAssets();
+  toast('Alertas eliminadas.');
+});
+document.querySelectorAll('.close-button').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+$('#date-stamp').textContent = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date()).toLocaleUpperCase('es-ES');
+$('#market-updated').textContent = 'Conectando con las fuentes';
+renderMarkets();
+renderFilters();
+renderAssets();
+connectLiveSources();
+connectMarketQuotes();

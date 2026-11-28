@@ -1,4 +1,4 @@
-const CACHE = 'mercurio-shell-v6';
+const CACHE = 'mercurio-shell-v7';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -25,5 +25,4 @@ self.addEventListener('fetch', (event) => {
     return response;
   }).catch(() => caches.match('./index.html'))));
 });
-
 

@@ -21,7 +21,9 @@ async function getQuote(id) {
     const url = new URL(
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(instrument.ticker)}`,
     );
-    url.searchParams.set("range", "5d");
+    // A year of daily candles is enough to calculate 1D, 1W and YTD
+    // without manufacturing historical values.
+    url.searchParams.set("range", "1y");
     url.searchParams.set("interval", "1d");
     const response = await fetch(url, {
       headers: {
@@ -39,14 +41,31 @@ async function getQuote(id) {
     if (!Number.isFinite(price) || !currency || currency !== instrument.currency) {
       return [id, null];
     }
+    const timestamps = result?.timestamp ?? [];
+    const closes = result?.indicators?.quote?.[0]?.close ?? [];
+    const candles = timestamps
+      .map((time, index) => ({ time: Number(time), close: Number(closes[index]) }))
+      .filter((candle) => Number.isFinite(candle.time) && Number.isFinite(candle.close) && candle.close > 0);
+    const regularTime = Number(meta?.regularMarketTime) || Number(timestamps.at(-1)) || null;
     const previous = Number(meta?.chartPreviousClose ?? meta?.previousClose);
     const changePercent = Number.isFinite(previous) && previous > 0
       ? ((price - previous) / previous) * 100
       : null;
-    const timestamp = Number(meta?.regularMarketTime)
-      || Number(result?.timestamp?.at(-1))
-      || null;
-    return [id, { price, currency, changePercent, timestamp }];
+    const closeBefore = (target) => [...candles].reverse().find((candle) => candle.time <= target)?.close;
+    const percentFrom = (base) => Number.isFinite(base) && base > 0
+      ? ((price - base) / base) * 100
+      : null;
+    const weekClose = regularTime ? closeBefore(regularTime - 7 * 24 * 60 * 60) : null;
+    const yearStart = regularTime ? Date.UTC(new Date(regularTime * 1000).getUTCFullYear(), 0, 1) / 1000 : null;
+    const yearClose = yearStart ? closeBefore(yearStart) : null;
+    return [id, {
+      price,
+      currency,
+      changePercent,
+      changeWeekPercent: percentFrom(weekClose),
+      changeYtdPercent: percentFrom(yearClose),
+      timestamp: regularTime,
+    }];
   } catch {
     return [id, null];
   }

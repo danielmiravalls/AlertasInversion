@@ -15,3 +15,11 @@ Abre `index.html` en un navegador. La lista y las reglas se guardan en el almace
 
 El panel no incluye cotizaciones simuladas ni genera recomendaciones de inversión.
 
+## Cotizaciones y alertas
+
+- Yahoo Finance se consulta para acciones, ETF, índices y EUR/USD. El panel calcula variaciones 1D, 1S y YTD con el histórico diario disponible; el mercado puede publicar los datos con retraso.
+- Coinbase suministra el precio cripto en directo y la variación móvil de 24 horas. Si no hay histórico verificable para 1S o YTD, se muestra `n/d`.
+- La fuente spot de metales suministra el último precio; los periodos sin histórico se muestran como `n/d`.
+- Las alertas de precio y variación se comprueban mientras la página está abierta. Las notificaciones del navegador requieren permiso. Para alertar con la página cerrada hace falta un servicio push en segundo plano.
+- La lista y las reglas se guardan en el navegador actual; todavía no se sincronizan entre dispositivos.
+

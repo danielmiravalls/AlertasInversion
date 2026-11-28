@@ -7,7 +7,7 @@
     <meta name="description" content="Panel personal de seguimiento de mercados y alertas de cartera." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261128j" />
+    <link rel="stylesheet" href="styles.css?v=20261128k" />
     <title>Mercurio — seguimiento de cartera</title>
   </head>
   <body>
@@ -23,8 +23,8 @@
           <a href="#watchlist-section">Seguimiento</a>
         </nav>
         <div class="topbar-actions">
-          <span class="connection-pill"><i></i> Fuentes de mercado</span>
-          <button class="icon-button" type="button" aria-label="Abrir ajustes" id="settings-button">
+          <span class="connection-pill is-pending" id="source-status"><i></i><span>Conectando fuentes</span></span>
+          <button class="icon-button" type="button" aria-label="Información sobre fuentes y privacidad" id="settings-button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z"/></svg>
           </button>
           <div class="avatar" aria-label="Perfil">D</div>
@@ -52,7 +52,7 @@
 
         <section class="notice" aria-label="Cobertura de datos">
           <span class="notice-icon">↗</span>
-          <div><strong>Oro, plata y BTC en directo</strong><p>Metales: actualización aprox. cada 30 s. Cripto: flujo Coinbase. Acciones, ETF y EUR/USD: Yahoo Finance; se indica la hora del dato y algunas bolsas publican con retraso.</p></div>
+          <div><strong>Fuentes de mercado y actualización</strong><p>Oro y plata: precio spot; cripto: flujo Coinbase. Acciones, ETF e índices: Yahoo Finance. Las fuentes gratuitas pueden retrasarse y algunos periodos no están disponibles.</p></div>
           <button type="button" class="text-button" id="data-info">Cómo funciona</button>
         </section>
 
@@ -64,7 +64,7 @@
           </article>
           <article class="summary-card">
             <div class="card-top"><span class="card-label">ACTIVOS SEGUIDOS</span><span class="soft-icon violet">◈</span></div>
-            <div class="summary-value" id="asset-count">18</div>
+            <div class="summary-value" id="asset-count">21</div>
             <div class="summary-foot">En tu lista de seguimiento</div>
             <div class="mini-tags"><span>Acciones</span><span>ETF</span><span>Metales</span></div>
           </article>
@@ -72,14 +72,14 @@
             <div class="card-top"><span class="card-label">ALERTAS CONFIGURADAS</span><span class="soft-icon amber">⌁</span></div>
             <div class="summary-value" id="alert-count">0</div>
             <div class="summary-foot">A la espera de tus umbrales</div>
-            <button class="inline-link" type="button" id="alert-guide">Ver cómo se configuran <span>→</span></button>
+            <button class="inline-link" type="button" id="alert-guide">Ir a configurar alertas <span>→</span></button>
           </article>
         </section>
 
         <section class="market-strip" id="market-overview">
           <div class="section-heading compact-heading">
             <div><p class="eyebrow">REFERENCIAS</p><h2>Panorama de mercado</h2></div>
-            <span class="muted-caption">Último dato · pendiente</span>
+            <span class="muted-caption" id="market-updated">Conectando con las fuentes</span>
           </div>
           <div class="index-grid" id="index-grid"></div>
         </section>
@@ -96,7 +96,7 @@
         </section>
 
         <section class="bottom-callout">
-          <div class="callout-orb">✳</div><div><strong>Alertas según tus reglas</strong><p>Más adelante podrás indicarme por activo el nivel o el porcentaje que quieres vigilar.</p></div><span class="callout-arrow">↗</span>
+          <div class="callout-orb">✳</div><div><strong>Define tus propios umbrales</strong><p>Configura avisos por precio o variación. Las comprobaciones se realizan mientras este panel permanece abierto.</p></div><span class="callout-arrow">↗</span>
         </section>
       </main>
       <footer><span>Mercurio</span><span>Información de seguimiento · No son recomendaciones de inversión.</span></footer>
@@ -108,7 +108,7 @@
         <label>Nombre<input name="name" placeholder="p. ej., Oro spot" required maxlength="50" /></label>
         <label>Símbolo o identificador<input name="symbol" placeholder="p. ej., XAU/USD o ISIN" required maxlength="24" /></label>
         <div class="form-row"><label>Categoría<select name="category"><option value="Acciones">Acciones</option><option value="Fondos y ETF">Fondos y ETF</option><option value="Cripto">Cripto</option><option value="Metales">Metales</option><option value="Índices">Índices</option><option value="Divisas">Divisas</option><option value="Otros">Otros</option></select></label><label>Moneda<input name="currency" placeholder="EUR, USD…" maxlength="5" value="EUR" /></label></div>
-        <p class="form-note">El activo se guardará en este dispositivo. Los precios se mostrarán al conectar una fuente de cotizaciones.</p>
+        <p class="form-note">Se guardará en este navegador. Solo tendrá cotización si el panel reconoce su símbolo en una fuente conectada.</p>
         <div class="modal-actions"><button class="secondary-button" value="cancel">Cancelar</button><button class="primary-button" id="save-asset" value="default">Guardar activo</button></div>
       </form>
     </dialog>
@@ -119,12 +119,12 @@
         <p class="asset-modal-name" id="alert-asset-name"></p>
         <fieldset><legend>Avísame si el precio</legend><label class="check-option"><input type="checkbox" name="below-on" /><span>Baja por debajo de</span><input class="threshold-input" type="number" step="any" min="0" name="below" placeholder="Precio" /></label><label class="check-option"><input type="checkbox" name="above-on" /><span>Sube por encima de</span><input class="threshold-input" type="number" step="any" min="0" name="above" placeholder="Precio" /></label></fieldset>
         <fieldset><legend>Avísame si la variación</legend><label class="check-option"><input type="checkbox" name="down-on" /><span>Baja más de</span><input class="threshold-input small-input" type="number" step="0.1" min="0" name="down" placeholder="%" /><b>%</b></label><label class="check-option"><input type="checkbox" name="up-on" /><span>Sube más de</span><input class="threshold-input small-input" type="number" step="0.1" min="0" name="up" placeholder="%" /><b>%</b></label></fieldset>
-        <p class="form-note">Reglas guardadas. Para recibir avisos en el teléfono hay que publicar el panel y conectar precios y notificaciones.</p>
+        <p class="form-note">El panel comprobará estas reglas mientras esté abierto. Puedes permitir notificaciones del navegador para recibir avisos del sistema; los avisos automáticos con el panel cerrado aún requieren un servicio en segundo plano.</p>
         <div class="modal-actions"><button class="secondary-button" id="clear-alert" type="button">Quitar alertas</button><button class="primary-button" id="save-alert" value="default">Guardar reglas</button></div>
       </form>
     </dialog>
 
-    <dialog id="info-dialog" class="modal info-modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">SIGUIENTE PASO</p><h2>Datos y avisos</h2></div><button class="icon-button close-button" aria-label="Cerrar">×</button></div><p>Este panel no inventa cotizaciones. Para mostrar precios fiables y enviarte avisos automáticos hay que publicar la web, conectar una fuente de mercado para tus símbolos y habilitar notificaciones.</p><p>Tu lista actual se guarda en este navegador. La sincronización entre teléfonos se añadirá al publicar la versión con cuenta y almacenamiento compartido.</p><div class="modal-actions"><button class="primary-button" value="default">Entendido</button></div></form></dialog>
+    <dialog id="info-dialog" class="modal info-modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">COBERTURA Y PRIVACIDAD</p><h2>Cómo se actualiza</h2></div><button class="icon-button close-button" aria-label="Cerrar">×</button></div><p>El panel consulta Yahoo Finance para acciones, fondos, índices y EUR/USD; Coinbase para cripto; y una fuente spot para metales. Los datos gratuitos pueden tener retraso. Cuando la fuente no ofrece un periodo, se muestra “n/d”.</p><p>La lista y las alertas se guardan en este navegador. Las reglas se comprueban mientras el panel esté abierto. La sincronización entre dispositivos y los avisos con el panel cerrado necesitan una cuenta y un servicio compartido.</p><div class="modal-actions"><button class="primary-button" value="default">Entendido</button></div></form></dialog>
 
     <dialog id="tv-dialog" class="modal tv-modal">
       <div class="modal-head"><div><p class="eyebrow">COTIZACIÓN Y GRÁFICO · TRADINGVIEW</p><h2 id="tv-symbol">ETF</h2></div><button class="icon-button close-button" type="button" aria-label="Cerrar">×</button></div>
@@ -132,10 +132,10 @@
       <p class="form-note">Cotización mostrada por TradingView. La disponibilidad y el retraso dependen del mercado y la bolsa.</p>
     </dialog>
 
-    <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Panel</a><a href="#watchlist-section"><span>◉</span>Activos</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><a href="#alert-guide"><span>⌁</span>Alertas</a></nav>
-    <script src="app.js?v=20261128h" defer></script>
+    <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Panel</a><a href="#watchlist-section"><span>◉</span>Activos</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><button id="mobile-alerts" type="button"><span>⌁</span>Alertas</button></nav>
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script src="app.js?v=20261128k" defer></script>
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
   </body>
 </html>
-
 
