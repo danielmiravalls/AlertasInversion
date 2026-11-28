@@ -75,3 +75,5 @@
 .fund-row .tv-row-quote .tradingview-widget-container__widget iframe{width:145px!important;height:110px!important}
 .fund-row .row-alert{grid-column:3;grid-row:1}
 }
+
+.asset-name-wrap{display:flex;flex-direction:column;min-width:0}
