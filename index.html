@@ -7,7 +7,7 @@
     <meta name="description" content="Panel personal de seguimiento de mercados y alertas de cartera." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261128f" />
+    <link rel="stylesheet" href="styles.css?v=20261128g" />
     <title>Mercurio — seguimiento de cartera</title>
   </head>
   <body>
@@ -38,7 +38,7 @@
 
         <section class="notice" aria-label="Cobertura de datos">
           <span class="notice-icon">↗</span>
-          <div><strong>Oro, plata y BTC en directo</strong><p>Metales: actualización aprox. cada 30 s. BTC: flujo Coinbase. Acciones y ETF europeos requieren una fuente adicional; el plan gratuito disponible no cubre todos esos símbolos en tiempo real.</p></div>
+          <div><strong>Oro, plata y BTC en directo</strong><p>Metales: actualización aprox. cada 30 s. Cripto: flujo Coinbase. Acciones, ETF y EUR/USD: Yahoo Finance; se indica la hora del dato y algunas bolsas publican con retraso.</p></div>
           <button type="button" class="text-button" id="data-info">Cómo funciona</button>
         </section>
 
@@ -120,7 +120,7 @@
     </dialog>
 
     <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Panel</a><a href="#watchlist-section"><span>◉</span>Activos</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><a href="#alert-guide"><span>⌁</span>Alertas</a></nav>
-    <script src="app.js?v=20261128f" defer></script>
+    <script src="app.js?v=20261128g" defer></script>
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
   </body>
 </html>
