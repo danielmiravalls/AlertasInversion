@@ -127,3 +127,28 @@
 .tv-quote-row .tv-row-quote,.tv-quote-row .tv-row-quote .tradingview-widget-container,.tv-quote-row .tv-row-quote .tradingview-widget-container__widget{width:145px}
 .tv-quote-row .tv-row-quote .tradingview-widget-container__widget iframe{width:145px!important}
 }
+
+/* Precios con tipografía legible y disposición uniforme */
+.asset-price{font-size:14px;line-height:1.15}
+.asset-currency{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.delta-up{color:#15966b;font-weight:700}
+.delta-down{color:#d45252;font-weight:700}
+.quote-live-row{grid-template-columns:minmax(0,1fr) 155px 76px 34px;min-height:72px;padding:9px 16px;gap:9px}
+.quote-live-row .asset-main{grid-column:1;grid-row:1}
+.quote-live-row .asset-price{grid-column:2;grid-row:1;width:155px;text-align:right}
+.quote-live-row .delta-pending{grid-column:3;grid-row:1;font-size:11px;white-space:nowrap}
+.quote-live-row .row-alert{grid-column:4;grid-row:1}
+@media(max-width:620px){
+.asset-price{font-size:13px}
+.asset-currency{font-size:8px}
+.quote-live-row{grid-template-columns:minmax(0,1fr) 130px 42px 27px;min-height:61px;padding:7px 10px;gap:5px}
+.quote-live-row .asset-price{grid-column:2;grid-row:1;width:130px}
+.quote-live-row .delta-pending{grid-column:3;grid-row:1;font-size:9px}
+.quote-live-row .row-alert{grid-column:4;grid-row:1}
+.quote-live-row .asset-name{font-size:10px}
+}
+@media(max-width:400px){
+.quote-live-row{grid-template-columns:minmax(0,1fr) 112px 37px 25px;gap:4px}
+.quote-live-row .asset-price{width:112px}
+.quote-live-row .delta-pending{font-size:8px}
+}
