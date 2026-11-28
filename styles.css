@@ -25,3 +25,9 @@
 .tv-quote .tradingview-widget-container{width:100%}
 .tv-quote .tradingview-widget-copyright{padding:2px 8px 6px;font-size:10px;text-align:right;color:#78849a}
 .tv-quote .tradingview-widget-copyright a{color:#78849a}
+
+.tv-quote-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px 10px}
+.tv-quote-pair section{min-width:0;border:1px solid #edf0f5;border-radius:10px;overflow:hidden}
+.tv-quote-pair h4{margin:8px 10px 0;font-size:11px;color:#52617a}
+.tv-quote-pair .tv-quote{margin:0 4px 4px;min-height:110px;border:0}
+@media(max-width:600px){.tv-quote-pair{grid-template-columns:1fr 1fr;gap:6px;margin-left:6px;margin-right:6px}.tv-quote-pair h4{margin-left:7px}.tv-quote-pair .tv-quote{min-height:120px}}
