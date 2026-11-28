@@ -77,3 +77,13 @@
 }
 
 .asset-name-wrap{display:flex;flex-direction:column;min-width:0}
+
+@media(max-width:620px){
+.fund-row{grid-template-columns:minmax(0,1fr) 27px;grid-template-rows:42px 110px;min-height:164px}
+.fund-row .asset-main{grid-column:1;grid-row:1}
+.fund-row .row-alert{grid-column:2;grid-row:1}
+.fund-row .asset-price{grid-column:1 / span 2;grid-row:2;width:100%;min-height:110px;justify-content:center}
+.fund-row .tv-row-quote,.fund-row .tv-row-quote .tradingview-widget-container{width:min(230px,100%);max-width:100%;height:110px;margin:0 auto}
+.fund-row .tv-row-quote .tradingview-widget-container__widget{width:100%;max-width:230px}
+.fund-row .tv-row-quote .tradingview-widget-container__widget iframe{width:100%!important;max-width:230px!important;height:110px!important}
+}
