@@ -2,6 +2,10 @@ const instruments = {
   aapl: { ticker: "AAPL", currency: "USD" },
   msft: { ticker: "MSFT", currency: "USD" },
   nvda: { ticker: "NVDA", currency: "USD" },
+  spx: { ticker: "^GSPC", currency: "USD" },
+  nasdaq: { ticker: "^IXIC", currency: "USD" },
+  ibex: { ticker: "^IBEX", currency: "EUR" },
+  stoxx: { ticker: "^STOXX50E", currency: "EUR" },
   vuaa: { ticker: "VUAA.DE", currency: "EUR" },
   iwda: { ticker: "IWDA.AS", currency: "EUR" },
   vfea: { ticker: "VFEA.DE", currency: "EUR" },
@@ -58,7 +62,7 @@ export default {
       ?.split(",")
       .map((id) => id.trim())
       .filter((id) => Object.hasOwn(instruments, id)) ?? [];
-    const ids = [...new Set(requested)].slice(0, 12);
+    const ids = [...new Set(requested)].slice(0, 16);
     const quotes = Object.fromEntries(await Promise.all(ids.map(getQuote)));
     return Response.json(
       { quotes, source: "Yahoo Finance" },
