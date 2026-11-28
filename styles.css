@@ -31,3 +31,5 @@
 .tv-quote-pair h4{margin:8px 10px 0;font-size:11px;color:#52617a}
 .tv-quote-pair .tv-quote{margin:0 4px 4px;min-height:110px;border:0}
 @media(max-width:600px){.tv-quote-pair{grid-template-columns:1fr 1fr;gap:6px;margin-left:6px;margin-right:6px}.tv-quote-pair h4{margin-left:7px}.tv-quote-pair .tv-quote{min-height:120px}}
+
+.tv-price-note{margin:4px 18px 10px;font-size:10px;line-height:1.45;color:#8793a8}
