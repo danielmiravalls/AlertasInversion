@@ -35,3 +35,6 @@
 .tv-price-note{margin:4px 18px 10px;font-size:10px;line-height:1.45;color:#8793a8}
 
 .tv-unavailable{min-height:110px;padding:22px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;color:#8793a8;background:#f8f9fb;font:500 11px 'DM Sans',sans-serif}.tv-unavailable strong{font:700 22px Manrope,sans-serif;color:#8b96a8}.tv-unavailable span{font-size:10px}
+
+.fund-row{grid-template-columns:minmax(0,1fr) 126px 56px 29px;min-height:64px}.fund-row .asset-price{width:126px;min-width:0;display:flex;justify-content:flex-end;align-items:center}.tv-row-quote{width:126px;height:54px;overflow:hidden;display:flex;align-items:center;justify-content:flex-end}.tv-row-quote .tradingview-widget-container{width:126px;height:54px;overflow:hidden}.tv-row-quote .tradingview-widget-copyright{font-size:8px;text-align:right}.quote-loading{font:500 9px 'DM Sans',sans-serif;color:#8793a8;white-space:nowrap}
+@media(max-width:620px){.fund-row{grid-template-columns:minmax(0,1fr) 96px 35px 26px;min-height:58px}.fund-row .asset-price,.tv-row-quote,.tv-row-quote .tradingview-widget-container{width:96px}.tv-row-quote,.tv-row-quote .tradingview-widget-container{height:52px}}
