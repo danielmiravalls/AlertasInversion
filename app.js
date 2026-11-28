@@ -2,6 +2,9 @@ const defaultAssets = [
   { id: 'aapl', name: 'Apple', symbol: 'AAPL', category: 'Acciones', currency: 'USD' },
   { id: 'msft', name: 'Microsoft', symbol: 'MSFT', category: 'Acciones', currency: 'USD' },
   { id: 'nvda', name: 'NVIDIA', symbol: 'NVDA', category: 'Acciones', currency: 'USD' },
+  { id: 'spcx', name: 'SpaceX', symbol: 'SPCX', category: 'Acciones', currency: 'USD' },
+  { id: 'lly', name: 'Eli Lilly', symbol: 'LLY', category: 'Acciones', currency: 'USD' },
+  { id: 'jnj', name: 'Johnson & Johnson', symbol: 'JNJ', category: 'Acciones', currency: 'USD' },
   { id: 'vuaa', name: 'Vanguard S&P 500', symbol: 'IE00BFMXXD54', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'iwda', name: 'iShares MSCI World', symbol: 'IE00B4L5Y983', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vfea', name: 'Vanguard Emergentes', symbol: 'IE00BK5BR733', category: 'Fondos y ETF', currency: 'EUR' },
@@ -23,11 +26,11 @@ const defaultAssets = [
 ];
 const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq', 'USD'], ['IBEX 35', 'ibex', 'EUR'], ['Euro Stoxx 50', 'stoxx', 'EUR']];
 const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
-const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', vuaa: 'EUR', iwda: 'EUR', vfea: 'EUR', veua: 'EUR', vjpa: 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
+const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', vuaa: 'EUR', iwda: 'EUR', vfea: 'EUR', veua: 'EUR', vjpa: 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
 const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Oro API', 'xau eur': 'Oro API', xagusd: 'Oro API', 'xag eur': 'Oro API' };
 const $ = (selector) => document.querySelector(selector);
 let assets = read('mercurio-assets', defaultAssets);
-for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id) && ['btc-eur', 'eth-usd', 'eth-eur'].includes(asset.id)) assets.push(asset);
+for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id)) assets.push(asset);
 let alertRules = read('mercurio-alerts', {});
 let alertState = read('mercurio-alert-state', {});
 let activeFilter = 'Todos';
