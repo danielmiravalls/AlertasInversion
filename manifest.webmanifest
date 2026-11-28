@@ -1,0 +1,12 @@
+{
+  "name": "Mercurio — seguimiento de cartera",
+  "short_name": "Mercurio",
+  "description": "Panel personal de seguimiento de mercados y alertas de cartera.",
+  "lang": "es-ES",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fb",
+  "theme_color": "#101d36",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
+
