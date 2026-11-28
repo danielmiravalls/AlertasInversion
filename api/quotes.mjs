@@ -12,10 +12,10 @@ const instruments = {
   veua: { ticker: "VWCG.DE", currency: "EUR" },
   vjpa: { ticker: "VJPA.DE", currency: "EUR" },
   eurusd: { ticker: "EURUSD=X", currency: "USD" },
-  btc: { product: "BTC-USD", currency: "USD", provider: "coinbase" },
-  "btc-eur": { product: "BTC-EUR", currency: "EUR", provider: "coinbase" },
-  "eth-usd": { product: "ETH-USD", currency: "USD", provider: "coinbase" },
-  "eth-eur": { product: "ETH-EUR", currency: "EUR", provider: "coinbase" },
+  btc: { ticker: "BTC-USD", currency: "USD" },
+  "btc-eur": { ticker: "BTC-EUR", currency: "EUR" },
+  "eth-usd": { ticker: "ETH-USD", currency: "USD" },
+  "eth-eur": { ticker: "ETH-EUR", currency: "EUR" },
 };
 
 function percentFrom(base, price) {
@@ -29,45 +29,9 @@ function dayKey(timestamp, formatter) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-async function getCryptoQuote(id, instrument) {
-  try {
-    const url = new URL(`https://api.exchange.coinbase.com/products/${instrument.product}/candles`);
-    url.searchParams.set("granularity", "86400");
-    const response = await fetch(url, {
-      headers: { accept: "application/json", "user-agent": "PonsInversionQuotes/1.0" },
-      signal: AbortSignal.timeout(7000),
-    });
-    if (!response.ok) return [id, null];
-    const candles = (await response.json())
-      .filter((candle) => Array.isArray(candle) && candle.length >= 5)
-      .map(([time, , , open, close]) => ({ time: Number(time), open: Number(open), close: Number(close) }))
-      .filter((candle) => Number.isFinite(candle.time) && Number.isFinite(candle.open) && Number.isFinite(candle.close) && candle.close > 0)
-      .sort((left, right) => left.time - right.time);
-    const latest = candles.at(-1);
-    if (!latest) return [id, null];
-    const closeBefore = (target) => [...candles].reverse().find((candle) => candle.time <= target)?.close;
-    const now = Math.floor(Date.now() / 1000);
-    const yearStart = Date.UTC(new Date().getUTCFullYear(), 0, 1) / 1000;
-    const weekClose = closeBefore(now - 7 * 24 * 60 * 60);
-    const yearClose = closeBefore(yearStart);
-    return [id, {
-      price: latest.close,
-      currency: instrument.currency,
-      changePercent: percentFrom(latest.open, latest.close),
-      changeWeekPercent: percentFrom(weekClose, latest.close),
-      changeYtdPercent: percentFrom(yearClose, latest.close),
-      timestamp: latest.time,
-      source: "Coinbase",
-    }];
-  } catch {
-    return [id, null];
-  }
-}
-
 async function getQuote(id) {
   const instrument = instruments[id];
   if (!instrument) return [id, null];
-  if (instrument.provider === "coinbase") return getCryptoQuote(id, instrument);
   try {
     const url = new URL(
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(instrument.ticker)}`,
