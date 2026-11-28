@@ -102,3 +102,28 @@
 .fund-row .tv-row-quote .tradingview-widget-container__widget{width:100%;max-width:400px}
 .fund-row .tv-row-quote .tradingview-widget-container__widget iframe{width:100%!important;max-width:400px!important;height:110px!important}
 }
+
+/* Cotizaciones de acciones, fondos y divisas con el mismo renglón compacto */
+.tv-quote-row{grid-template-columns:minmax(0,1fr) 185px 34px;min-height:70px;padding:6px 16px}
+.tv-quote-row .asset-price{grid-column:2;grid-row:1;width:185px;min-height:58px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden}
+.tv-quote-row .tv-row-quote,.tv-quote-row .tv-row-quote .tradingview-widget-container{width:185px;height:58px;overflow:hidden}
+.tv-quote-row .tv-row-quote .tradingview-widget-container__widget{width:185px;height:58px}
+.tv-quote-row .tv-row-quote .tradingview-widget-container__widget iframe{width:185px!important;height:58px!important}
+.tv-quote-row .delta-pending{display:none}
+.tv-quote-row .row-alert{grid-column:3;grid-row:1}
+.tv-quote-row .asset-main{grid-column:1;grid-row:1}
+.tv-quote-row .tradingview-widget-copyright{font-size:8px;line-height:10px;text-align:right}
+@media(max-width:620px){
+.tv-quote-row{grid-template-columns:minmax(0,1fr) 145px 27px;min-height:64px;padding:5px 10px;gap:5px}
+.tv-quote-row .asset-price{grid-column:2;grid-row:1;width:145px;min-height:58px}
+.tv-quote-row .tv-row-quote,.tv-quote-row .tv-row-quote .tradingview-widget-container,.tv-quote-row .tv-row-quote .tradingview-widget-container__widget{width:145px;height:58px}
+.tv-quote-row .tv-row-quote .tradingview-widget-container__widget iframe{width:145px!important;height:58px!important}
+.tv-quote-row .row-alert{grid-column:3;grid-row:1}
+.tv-quote-row .asset-main{grid-column:1;grid-row:1}
+}
+@media(max-width:400px){
+.tv-quote-row{grid-template-columns:minmax(0,1fr) 120px 26px}
+.tv-quote-row .asset-price{width:120px}
+.tv-quote-row .tv-row-quote,.tv-quote-row .tv-row-quote .tradingview-widget-container,.tv-quote-row .tv-row-quote .tradingview-widget-container__widget{width:120px}
+.tv-quote-row .tv-row-quote .tradingview-widget-container__widget iframe{width:120px!important}
+}
