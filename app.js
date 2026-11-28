@@ -55,7 +55,7 @@ function pct(value) {
   return `<b class="${positive ? 'delta-up' : 'delta-down'}" aria-label="${positive ? 'Subida' : 'Bajada'} ${Math.abs(value).toFixed(2)} por ciento">${sign} ${Math.abs(value).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</b>`;
 }
 function setQuote(id, quote) {
-  liveQuotes[id] = { ...quote, receivedAt: Date.now() };
+  liveQuotes[id] = { ...liveQuotes[id], ...quote, receivedAt: Date.now() };
   evaluateAlerts(id, liveQuotes[id]);
   updateAssetPrices();
   updateSourceStatus();
@@ -116,19 +116,21 @@ function markQuoteUnavailable(id) {
 }
 async function loadMarketQuotes() {
   try {
-    const ids = Object.keys(marketQuoteCurrencies);
+    const ids = [...Object.keys(marketQuoteCurrencies), 'btc', 'btc-eur', 'eth-usd', 'eth-eur'];
     const response = await fetch(`/api/quotes?symbols=${encodeURIComponent(ids.join(','))}`, { cache: 'no-store' });
     if (!response.ok) throw new Error('Fuente no disponible');
     const data = await response.json();
     for (const [id, quote] of Object.entries(data.quotes || {})) {
       if (!quote || !Number.isFinite(Number(quote.price))) continue;
       const time = quote.timestamp ? new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date(Number(quote.timestamp) * 1000)) : 'n/d';
+      const current = liveQuotes[id];
+      const keepLiveCrypto = quote.source === 'Coinbase' && current?.source === 'Coinbase · en directo' && Date.now() - current.receivedAt < 120000;
       setQuote(id, {
-        price: Number(quote.price), currency: quote.currency,
-        changePercent: Number.isFinite(quote.changePercent) ? quote.changePercent : null,
+        price: keepLiveCrypto ? current.price : Number(quote.price), currency: quote.currency,
+        changePercent: keepLiveCrypto ? current.changePercent : (Number.isFinite(quote.changePercent) ? quote.changePercent : null),
         changeWeekPercent: Number.isFinite(quote.changeWeekPercent) ? quote.changeWeekPercent : null,
         changeYtdPercent: Number.isFinite(quote.changeYtdPercent) ? quote.changeYtdPercent : null,
-        source: `Yahoo Finance · ${time}`,
+        source: keepLiveCrypto ? current.source : (quote.source === 'Coinbase' ? `Coinbase · ${time}` : `Yahoo Finance · ${time}`),
       });
     }
   } catch { /* Keep the last known quote visible; its timestamp identifies its age. */ }
@@ -227,7 +229,7 @@ function toast(message) {
 function sendAlert(asset, message) {
   toast(message);
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification(`Mercurio · ${asset.name}`, { body: message, icon: './icon.svg', tag: `mercurio-${asset.id}` }); } catch { /* In-page alert remains visible. */ }
+    try { new Notification(`Pons Inversiones · ${asset.name}`, { body: message, icon: './icon.svg', tag: `pons-inversiones-${asset.id}` }); } catch { /* In-page alert remains visible. */ }
   }
 }
 function evaluateAlerts(id, quote) {
