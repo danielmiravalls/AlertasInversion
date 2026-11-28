@@ -62,6 +62,7 @@ function setQuote(id, quote) {
 }
 function updateSourceStatus() {
   const fresh = Object.entries(liveQuotes).filter(([, quote]) => Date.now() - quote.receivedAt < 120000).length;
+  $('#quote-count').textContent = fresh;
   const pill = $('#source-status');
   if (!pill) return;
   pill.classList.toggle('is-online', fresh > 0);
@@ -180,15 +181,17 @@ function renderAssets() {
   const matched = assets.filter((asset) => (activeFilter === 'Todos' || asset.category === activeFilter) && `${asset.name} ${asset.symbol} ${asset.category}`.toLocaleLowerCase('es').includes(query));
   $('#visible-count').textContent = matched.length;
   $('#asset-count').textContent = assets.length;
-  $('#hero-asset-count').textContent = assets.length;
-  $('#alert-count').textContent = Object.values(alertRules).filter((rule) => rule && Object.keys(rule).some((key) => key.endsWith('-on') && rule[key])).length;
+  $('#sidebar-asset-count').textContent = assets.length;
+  const activeAlerts = Object.values(alertRules).filter((rule) => rule && Object.keys(rule).some((key) => key.endsWith('-on') && rule[key])).length;
+  $('#alert-count').textContent = activeAlerts;
+  $('#sidebar-alert-count').textContent = activeAlerts;
   const board = $('#asset-board');
   const groups = categoryOrder.map((category) => [category, matched.filter((asset) => asset.category === category)]).filter(([, items]) => items.length);
-  board.innerHTML = groups.map(([category, items]) => `<article class="asset-group"><div class="group-heading"><span class="group-title"><i class="category-icon">${categoryGlyph(category)}</i>${esc(category)}</span><span class="group-total">${items.length} ${items.length === 1 ? 'activo' : 'activos'}</span></div><div class="asset-table-head" aria-hidden="true"><span>Activo</span><span>Precio</span><span>Variación</span><span></span></div>${items.map((asset) => {
+  board.innerHTML = groups.map(([category, items]) => `<article class="asset-group"><div class="group-heading"><span class="group-title"><i class="category-icon">${categoryGlyph(category)}</i>${esc(category)}</span><span class="group-total">${items.length} ${items.length === 1 ? 'activo' : 'activos'}</span></div><div class="asset-table-head" aria-hidden="true"><span>Activo</span><span>Último precio</span><span>1D</span><span>1S</span><span>YTD</span><span></span></div>${items.map((asset) => {
     const source = sourceNames[asset.id];
     const quote = liveQuotes[asset.id];
     const status = quote ? quote.source : source ? (marketRequestFinished ? 'fuente sin dato' : 'consultando') : 'fuente pendiente';
-    return `<div class="asset-row" data-id="${esc(asset.id)}"><div class="asset-main"><span class="asset-symbol-icon">${esc(initials(asset))}</span><span class="asset-name-wrap"><span class="asset-name">${esc(asset.name)}</span><span class="asset-symbol">${esc(asset.symbol)}</span></span></div><div class="asset-price">${quote ? formatPrice(quote.price) : 'n/d'}<span class="asset-currency">${esc(quote?.currency || asset.currency || '—')} · ${esc(status)}</span></div><div class="asset-changes"><span data-period="1D"><small>1D</small>${pct(quote?.changePercent)}</span><span data-period="1S"><small>1S</small>${pct(quote?.changeWeekPercent)}</span><span data-period="YTD"><small>YTD</small>${pct(quote?.changeYtdPercent)}</span></div><button class="row-alert" type="button" aria-label="Configurar alerta para ${esc(asset.name)}" data-alert="${esc(asset.id)}">⌁</button></div>`;
+    return `<div class="asset-row" data-id="${esc(asset.id)}"><div class="asset-main"><span class="asset-symbol-icon">${esc(initials(asset))}</span><span class="asset-name-wrap"><span class="asset-name">${esc(asset.name)}</span><span class="asset-symbol">${esc(asset.symbol)}</span></span></div><div class="asset-price">${quote ? formatPrice(quote.price) : 'n/d'}<span class="asset-currency">${esc(quote?.currency || asset.currency || '—')} · ${esc(status)}</span></div><div class="asset-changes"><span data-period="1D"><small>1D</small>${pct(quote?.changePercent)}</span><span data-period="1S"><small>1S</small>${pct(quote?.changeWeekPercent)}</span><span data-period="YTD"><small>YTD</small>${pct(quote?.changeYtdPercent)}</span></div><button class="row-alert" type="button" aria-label="Configurar alerta para ${esc(asset.name)}" data-alert="${esc(asset.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button></div>`;
   }).join('')}</article>`).join('');
   $('#empty-state').classList.toggle('hidden', matched.length > 0);
   board.classList.toggle('hidden', matched.length === 0);
@@ -284,6 +287,18 @@ function jumpToAlerts() {
   $('#watchlist-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   window.setTimeout(() => document.querySelector('.row-alert')?.focus(), 350);
 }
+async function refreshAll() {
+  const button = $('#refresh-data');
+  button.disabled = true;
+  button.classList.add('is-refreshing');
+  button.innerHTML = '<span aria-hidden="true">↻</span> Actualizando…';
+  const metals = [['xauusd', 'XAU', 'USD'], ['xau eur', 'XAU', 'EUR'], ['xagusd', 'XAG', 'USD'], ['xag eur', 'XAG', 'EUR']];
+  await Promise.all([loadMarketQuotes(), ...metals.map((item) => loadMetal(...item))]);
+  button.disabled = false;
+  button.classList.remove('is-refreshing');
+  button.innerHTML = '<span aria-hidden="true">↻</span> Actualizar';
+  toast('Datos consultados. La hora de cada activo indica el último dato de la fuente.');
+}
 
 $('#add-asset').addEventListener('click', () => $('#asset-dialog').showModal());
 $('#mobile-add').addEventListener('click', () => $('#asset-dialog').showModal());
@@ -291,8 +306,21 @@ $('#asset-form').addEventListener('submit', saveAsset);
 $('#alert-form').addEventListener('submit', saveAlert);
 $('#search').addEventListener('input', renderAssets);
 $('#data-info').addEventListener('click', openInfo);
+$('#market-info').addEventListener('click', openInfo);
+$('#footer-info').addEventListener('click', openInfo);
+$('#top-info').addEventListener('click', openInfo);
 $('#alert-guide').addEventListener('click', jumpToAlerts);
 $('#mobile-alerts').addEventListener('click', jumpToAlerts);
+$('#sidebar-alerts').addEventListener('click', jumpToAlerts);
+$('#callout-alerts').addEventListener('click', jumpToAlerts);
+$('#refresh-data').addEventListener('click', refreshAll);
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target;
+  if (target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+  event.preventDefault();
+  $('#search').focus();
+});
 $('#settings-button').addEventListener('click', openInfo);
 $('#clear-alert').addEventListener('click', () => {
   if (!editingAsset) return;
@@ -304,7 +332,7 @@ $('#clear-alert').addEventListener('click', () => {
   toast('Alertas eliminadas.');
 });
 document.querySelectorAll('.close-button').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
-$('#date-stamp').textContent = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date()).toLocaleUpperCase('es-ES');
+$('#date-stamp').textContent = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date());
 $('#market-updated').textContent = 'Conectando con las fuentes';
 renderMarkets();
 renderFilters();
