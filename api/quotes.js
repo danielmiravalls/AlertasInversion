@@ -5,7 +5,7 @@ const instruments = {
   spx: { ticker: "^GSPC", currency: "USD" },
   nasdaq: { ticker: "^IXIC", currency: "USD" },
   ibex: { ticker: "^IBEX", currency: "EUR" },
-  stoxx: { ticker: "^STOXX50E", currency: "EUR" },
+  stoxx: { ticker: "^STOXX50E", currency: "USD" },
   vuaa: { ticker: "VUAA.DE", currency: "EUR" },
   iwda: { ticker: "IWDA.AS", currency: "EUR" },
   vfea: { ticker: "VFEA.DE", currency: "EUR" },
