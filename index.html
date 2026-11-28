@@ -112,6 +112,12 @@
 
     <dialog id="info-dialog" class="modal info-modal"><form method="dialog"><div class="modal-head"><div><p class="eyebrow">SIGUIENTE PASO</p><h2>Datos y avisos</h2></div><button class="icon-button close-button" aria-label="Cerrar">×</button></div><p>Este panel no inventa cotizaciones. Para mostrar precios fiables y enviarte avisos automáticos hay que publicar la web, conectar una fuente de mercado para tus símbolos y habilitar notificaciones.</p><p>Tu lista actual se guarda en este navegador. La sincronización entre teléfonos se añadirá al publicar la versión con cuenta y almacenamiento compartido.</p><div class="modal-actions"><button class="primary-button" value="default">Entendido</button></div></form></dialog>
 
+    <dialog id="tv-dialog" class="modal tv-modal">
+      <div class="modal-head"><div><p class="eyebrow">COTIZACIÓN Y GRÁFICO · TRADINGVIEW</p><h2 id="tv-symbol">ETF</h2></div><button class="icon-button close-button" type="button" aria-label="Cerrar">×</button></div>
+      <iframe id="tv-frame" title="Cotización y gráfico TradingView" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="form-note">Cotización mostrada por TradingView. La disponibilidad y el retraso dependen del mercado y la bolsa.</p>
+    </dialog>
+
     <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Panel</a><a href="#watchlist-section"><span>◉</span>Activos</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><a href="#alert-guide"><span>⌁</span>Alertas</a></nav>
     <script src="app.js" defer></script>
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
