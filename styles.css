@@ -50,3 +50,28 @@
 
 .fund-row-rich{min-height:205px;align-items:center}.fund-row-rich .asset-main{align-self:center}.fund-row-rich .asset-price{height:205px;align-self:center;overflow:hidden}.fund-row-rich .tv-row-quote,.fund-row-rich .tv-row-quote .tradingview-widget-container{height:205px;overflow:hidden}.fund-row-rich .tv-row-quote .tradingview-widget-container__widget iframe{height:205px!important;position:static;top:auto}
 @media(max-width:620px){.fund-row-rich{min-height:205px}.fund-row-rich .asset-price,.fund-row-rich .tv-row-quote,.fund-row-rich .tv-row-quote .tradingview-widget-container{height:205px}.fund-row-rich .tv-row-quote .tradingview-widget-container__widget iframe{height:205px!important;top:auto}}
+
+/* Lista de activos en una sola columna y cotizaciones de fondos alineadas */
+#tv-charts,.tv-chart-grid,.tv-chart-card{display:none!important}
+.asset-board{grid-template-columns:minmax(0,1fr);gap:14px}
+.asset-group{width:100%}
+.asset-row{grid-template-columns:minmax(0,1fr) 88px 78px 34px;min-height:66px;padding:10px 16px;gap:10px}
+.asset-name{font-size:13px}
+.asset-symbol{font-size:10px}
+.asset-price{font-size:12px}
+.fund-row{grid-template-columns:minmax(0,1fr) 230px 34px;min-height:122px;padding:6px 16px}
+.fund-row .asset-price{grid-column:2;grid-row:1;width:230px;min-height:110px;display:flex;align-items:center;justify-content:flex-end;overflow:hidden}
+.fund-row .tv-row-quote,.fund-row .tv-row-quote .tradingview-widget-container{width:230px;height:110px;overflow:hidden}
+.fund-row .tv-row-quote .tradingview-widget-container__widget iframe{width:230px!important;height:110px!important}
+.fund-row .delta-pending{display:none}
+.fund-row .row-alert{grid-column:3;grid-row:1}
+@media(max-width:620px){
+.asset-board{grid-template-columns:minmax(0,1fr);gap:10px}
+.asset-row{grid-template-columns:minmax(0,1fr) 57px 42px 27px;min-height:57px;padding:7px 10px;gap:5px}
+.asset-name{font-size:10px}
+.fund-row{grid-template-columns:minmax(0,1fr) 145px 27px;min-height:120px;padding:5px 10px;gap:5px}
+.fund-row .asset-price{grid-column:2;grid-row:1;width:145px;min-height:110px}
+.fund-row .tv-row-quote,.fund-row .tv-row-quote .tradingview-widget-container{width:145px;height:110px}
+.fund-row .tv-row-quote .tradingview-widget-container__widget iframe{width:145px!important;height:110px!important}
+.fund-row .row-alert{grid-column:3;grid-row:1}
+}
