@@ -7,15 +7,15 @@
     <meta name="description" content="Panel personal de seguimiento de mercados, fondos, metales y alertas." />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261129d" />
-    <title>Pons Inversiones — panel de mercados</title>
+    <link rel="stylesheet" href="styles.css?v=20261129e" />
+    <title>DP Inversiones — panel de mercados</title>
   </head>
   <body>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Navegación del panel">
-        <a class="brand" href="#inicio" aria-label="Pons Inversiones, inicio">
+        <a class="brand" href="#inicio" aria-label="DP Inversiones, inicio">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>Pons<span class="brand-period"> Inversiones</span></span>
+          <span>DP<span class="brand-period"> Inversiones</span></span>
         </a>
 
         <div class="sidebar-label">ESPACIO PERSONAL</div>
@@ -39,7 +39,7 @@
 
       <div class="main-column">
         <header class="topbar">
-          <div class="breadcrumb"><span>Pons Inversiones</span><i>/</i><strong>Resumen</strong></div>
+          <div class="breadcrumb"><span>DP Inversiones</span><i>/</i><strong>Resumen</strong></div>
           <div class="topbar-actions"><span class="date-chip"><span>◷</span><time id="date-stamp"></time></span><button class="icon-button top-info" type="button" aria-label="Información sobre fuentes y privacidad" id="top-info">i</button></div>
         </header>
 
@@ -70,7 +70,7 @@
 
           <section class="bottom-callout"><span class="callout-orb">✳</span><div><strong>Tus reglas, tu seguimiento</strong><p>Configura alertas por precio o variación desde el botón ⌁ junto a cada activo. Se comprobarán mientras el panel permanezca abierto.</p></div><button class="callout-arrow" id="callout-alerts" type="button" aria-label="Ir a configurar alertas">↗</button></section>
         </main>
-        <footer><span class="footer-brand">MERCURIO</span><span>Información de seguimiento · No son recomendaciones de inversión.</span><button type="button" id="footer-info">Fuentes y privacidad</button></footer>
+        <footer><span class="footer-brand">DP INVERSIONES</span><span>Información de seguimiento · No son recomendaciones de inversión.</span><button type="button" id="footer-info">Fuentes y privacidad</button></footer>
       </div>
     </div>
 
@@ -84,7 +84,7 @@
 
     <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Resumen</a><a href="#watchlist-section"><span>◉</span>Activos</a><a href="#market-overview"><span>◫</span>Mercados</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><button id="mobile-alerts" type="button"><span>⌁</span>Alertas</button></nav>
     <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="app.js?v=20261129e" defer></script>
+    <script src="app.js?v=20261129f" defer></script>
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
   </body>
 </html>

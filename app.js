@@ -214,7 +214,7 @@ function toast(message) {
 function sendAlert(asset, message) {
   toast(message);
   if ('Notification' in window && Notification.permission === 'granted') {
-    try { new Notification(`Pons Inversiones · ${asset.name}`, { body: message, icon: './icon.svg', tag: `pons-inversiones-${asset.id}` }); } catch { /* In-page alert remains visible. */ }
+    try { new Notification(`DP Inversiones · ${asset.name}`, { body: message, icon: './icon.svg', tag: `pons-inversiones-${asset.id}` }); } catch { /* In-page alert remains visible. */ }
   }
 }
 function evaluateAlerts(id, quote) {

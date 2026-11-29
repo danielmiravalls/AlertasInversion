@@ -1,4 +1,4 @@
-# Pons Inversiones
+# DP Inversiones
 
 Panel web adaptable al móvil para seguir posiciones y definir reglas de aviso.
 

@@ -364,7 +364,7 @@ footer button:hover { text-decoration: underline; }
   .tv-modal iframe { min-height: 340px; }
 }
 @media (max-width: 375px) {
-  .sidebar::after { content: "MERCURIO"; }
+  .sidebar::after { content: "DP INVERSIONES"; }
   .date-chip { max-width: 150px; }
   .date-chip time { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .asset-row { grid-template-columns: minmax(0, 1fr) auto 39px; gap: 5px; padding-right: 8px; padding-left: 8px; }
