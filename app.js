@@ -27,7 +27,7 @@ const defaultAssets = [
 const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq', 'USD'], ['IBEX 35', 'ibex', 'EUR'], ['Euro Stoxx 50', 'stoxx', 'EUR']];
 const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
 const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', vuaa: 'EUR', iwda: 'EUR', vfea: 'EUR', veua: 'EUR', vjpa: 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
-const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Oro API', 'xau eur': 'Oro API', xagusd: 'Oro API', 'xag eur': 'Oro API' };
+const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Standard Bullion', 'xau eur': 'Standard Bullion', xagusd: 'Standard Bullion', 'xag eur': 'Standard Bullion' };
 const $ = (selector) => document.querySelector(selector);
 let assets = read('mercurio-assets', defaultAssets);
 for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id)) assets.push(asset);
@@ -56,6 +56,11 @@ function pct(value) {
   const positive = value >= 0;
   const sign = positive ? '▲' : '▼';
   return `<b class="${positive ? 'delta-up' : 'delta-down'}" aria-label="${positive ? 'Subida' : 'Bajada'} ${Math.abs(value).toFixed(2)} por ciento">${sign} ${Math.abs(value).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</b>`;
+}
+function sourceMarkup(source) {
+  return source === 'Standard Bullion'
+    ? '<a href="https://standardbullion.com/gold-price-api" target="_blank" rel="noopener noreferrer">Standard Bullion</a>'
+    : esc(source);
 }
 function setQuote(id, quote) {
   liveQuotes[id] = { ...liveQuotes[id], ...quote, receivedAt: Date.now() };
@@ -89,7 +94,7 @@ function updateAssetPrices() {
       }
       return;
     }
-    price.innerHTML = `${formatPrice(quote.price)}<span class="asset-currency">${esc(quote.currency)} · ${esc(quote.source)}</span>`;
+    price.innerHTML = `${formatPrice(quote.price)}<span class="asset-currency">${esc(quote.currency)} · ${sourceMarkup(quote.source)}</span>`;
     periods.forEach((cell) => {
       const key = { '1D': 'changePercent', '1S': 'changeWeekPercent', YTD: 'changeYtdPercent' }[cell.dataset.period];
       cell.innerHTML = `<small>${cell.dataset.period}</small>${pct(quote[key])}`;
@@ -97,29 +102,9 @@ function updateAssetPrices() {
   });
   renderMarkets();
 }
-async function loadMetal(id, code, currency) {
-  try {
-    const response = await fetch(`https://api.gold-api.com/price/${code}/${currency}`, { cache: 'no-store' });
-    if (!response.ok) throw new Error('Fuente no disponible');
-    const data = await response.json();
-    let price = Number(data.price);
-    if (!Number.isFinite(price)) throw new Error('Precio inválido');
-    const isKilogram = id.includes('eur');
-    if (isKilogram) price *= 32.1507465686;
-    setQuote(id, { price, currency: isKilogram ? 'EUR/kg' : currency, source: `Oro API · ${new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(new Date())}` });
-  } catch {
-    if (!liveQuotes[id]) markQuoteUnavailable(id);
-  }
-}
-function markQuoteUnavailable(id) {
-  const row = document.querySelector(`.asset-row[data-id="${CSS.escape(id)}"]`);
-  if (!row) return;
-  const price = row.querySelector('.asset-price');
-  if (!liveQuotes[id] && marketRequestFinished) price.innerHTML = `n/d<span class="asset-currency">${esc(assets.find((asset) => asset.id === id)?.currency || '—')} · fuente no disponible</span>`;
-}
 async function loadMarketQuotes() {
   try {
-    const ids = [...Object.keys(marketQuoteCurrencies), 'btc', 'btc-eur', 'eth-usd', 'eth-eur'];
+    const ids = [...Object.keys(marketQuoteCurrencies), 'btc', 'btc-eur', 'eth-usd', 'eth-eur', 'xauusd', 'xau eur', 'xagusd', 'xag eur'];
     const response = await fetch(`/api/quotes?symbols=${encodeURIComponent(ids.join(','))}`, { cache: 'no-store' });
     if (!response.ok) throw new Error('Fuente no disponible');
     const data = await response.json();
@@ -133,7 +118,7 @@ async function loadMarketQuotes() {
         changePercent: keepLiveCrypto ? current.changePercent : (Number.isFinite(quote.changePercent) ? quote.changePercent : null),
         changeWeekPercent: Number.isFinite(quote.changeWeekPercent) ? quote.changeWeekPercent : null,
         changeYtdPercent: Number.isFinite(quote.changeYtdPercent) ? quote.changeYtdPercent : null,
-        source: keepLiveCrypto ? current.source : (quote.source === 'Coinbase' ? `Coinbase · ${time}` : `Yahoo Finance · ${time}`),
+        source: keepLiveCrypto ? current.source : (quote.source === 'Coinbase' ? `Coinbase · ${time}` : quote.source === 'Standard Bullion' ? quote.source : `Yahoo Finance · ${time}`),
       });
     }
   } catch { /* Keep the last known quote visible; its timestamp identifies its age. */ }
@@ -141,9 +126,6 @@ async function loadMarketQuotes() {
 }
 function connectMarketQuotes() { loadMarketQuotes(); setInterval(loadMarketQuotes, 60000); }
 function connectLiveSources() {
-  const metals = [['xauusd', 'XAU', 'USD'], ['xau eur', 'XAU', 'EUR'], ['xagusd', 'XAG', 'USD'], ['xag eur', 'XAG', 'EUR']];
-  metals.forEach((item) => loadMetal(...item));
-  setInterval(() => metals.forEach((item) => loadMetal(...item)), 30000);
   let retryDelay = 1000;
   const connectCoinbase = () => {
     const socket = new WebSocket('wss://ws-feed.exchange.coinbase.com');
@@ -297,8 +279,7 @@ async function refreshAll() {
   button.disabled = true;
   button.classList.add('is-refreshing');
   button.innerHTML = '<span aria-hidden="true">↻</span> Actualizando…';
-  const metals = [['xauusd', 'XAU', 'USD'], ['xau eur', 'XAU', 'EUR'], ['xagusd', 'XAG', 'USD'], ['xag eur', 'XAG', 'EUR']];
-  await Promise.all([loadMarketQuotes(), ...metals.map((item) => loadMetal(...item))]);
+  await loadMarketQuotes();
   button.disabled = false;
   button.classList.remove('is-refreshing');
   button.innerHTML = '<span aria-hidden="true">↻</span> Actualizar';

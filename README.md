@@ -10,7 +10,7 @@ Abre `index.html` en un navegador. La lista y las reglas se guardan en el almace
 
 - Yahoo Finance proporciona precios e histórico diario para acciones, ETF, índices, EUR/USD, BTC y ETH.
 - Coinbase actualiza el precio cripto en directo para BTC y ETH en USD y EUR.
-- gold-api.com proporciona precios spot de oro y plata. En el acceso gratuito sin clave no ofrece histórico; esas variaciones se muestran como `n/d`.
+- Standard Bullion proporciona precios spot e histórico diario de oro y plata, con atribución visible en el panel. Los importes EUR/kg se calculan convirtiendo el precio spot con el EUR/USD diario de Yahoo Finance.
 - Los ETF muestran su cotización de mercado, no necesariamente el valor liquidativo oficial del fondo.
 - El panel no incluye cotizaciones simuladas ni genera recomendaciones de inversión.
 
@@ -18,7 +18,7 @@ Abre `index.html` en un navegador. La lista y las reglas se guardan en el almace
 
 - Yahoo Finance se consulta para acciones, ETF, índices y EUR/USD. El panel calcula variaciones 1D, 1S y YTD con el histórico diario disponible; el mercado puede publicar los datos con retraso.
 - Coinbase suministra el precio cripto en directo; Yahoo Finance completa las variaciones históricas 1D, 1S y YTD.
-- La fuente spot gratuita de metales suministra el último precio; los periodos sin histórico se muestran como `n/d`.
+- Standard Bullion suministra el spot y los cierres históricos diarios de los metales; el endpoint Yahoo Finance `query2` sirve de respaldo si `query1` no devuelve el índice Euro Stoxx 50.
 - Las alertas de precio y variación se comprueban mientras la página está abierta. Las notificaciones del navegador requieren permiso. Para alertar con la página cerrada hace falta un servicio push en segundo plano.
 - La lista y las reglas se guardan en el navegador actual; todavía no se sincronizan entre dispositivos.
 
