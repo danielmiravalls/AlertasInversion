@@ -20,6 +20,7 @@ const instruments = {
   "eth-usd": { ticker: "ETH-USD", currency: "USD" },
   "eth-eur": { ticker: "ETH-EUR", currency: "EUR" },
 };
+const diagnostics = {};
 
 function percentFrom(base, price) {
   return Number.isFinite(base) && base > 0 ? ((price - base) / base) * 100 : null;
@@ -50,9 +51,13 @@ async function getQuote(id) {
         },
         signal: AbortSignal.timeout(7000),
       });
-      if (!response.ok) continue;
+      if (!response.ok) {
+        if (id === "stoxx") diagnostics[id] = `${host} chart HTTP ${response.status}`;
+        continue;
+      }
       const candidate = await response.json();
       const meta = candidate?.chart?.result?.[0]?.meta;
+      if (id === "stoxx") diagnostics[id] = `${host} chart price=${meta?.regularMarketPrice ?? "n/d"}, currency=${meta?.currency ?? "n/d"}, error=${candidate?.chart?.error?.code ?? "none"}`;
       if (Number.isFinite(Number(meta?.regularMarketPrice)) && meta?.currency === instrument.currency) {
         payload = candidate;
         break;
@@ -71,8 +76,12 @@ async function getQuote(id) {
           },
           signal: AbortSignal.timeout(7000),
         });
-        if (!response.ok) continue;
+        if (!response.ok) {
+          if (id === "stoxx") diagnostics[id] += `; ${host} spark HTTP ${response.status}`;
+          continue;
+        }
         const spark = (await response.json())?.spark?.result?.[0]?.response?.[0];
+        if (id === "stoxx") diagnostics[id] += `; ${host} spark price=${spark?.meta?.regularMarketPrice ?? "n/d"}, currency=${spark?.meta?.currency ?? "n/d"}`;
         if (!Number.isFinite(Number(spark?.meta?.regularMarketPrice)) || spark.meta.currency !== instrument.currency) continue;
         payload = {
           chart: {
@@ -92,6 +101,7 @@ async function getQuote(id) {
     const price = Number(meta?.regularMarketPrice);
     const currency = meta?.currency;
     if (!Number.isFinite(price) || !currency || currency !== instrument.currency) {
+      if (id === "stoxx") diagnostics[id] += `; rejected final quote currency=${currency ?? "n/d"}`;
       return [id, null];
     }
     const timestamps = result?.timestamp ?? [];
@@ -127,6 +137,7 @@ async function getQuote(id) {
       timestamp: regularTime,
     }];
   } catch {
+    if (id === "stoxx") diagnostics[id] = `${diagnostics[id] || "Yahoo request failed"}; exception`;
     return [id, null];
   }
 }
@@ -275,7 +286,7 @@ export default {
     const metals = await getMetalQuotes(unique.filter((id) => metalIds.includes(id)));
     Object.assign(quotes, metals);
     return Response.json(
-      { quotes, source: "Yahoo Finance" },
+      { quotes, source: "Yahoo Finance", ...(new URL(request.url).searchParams.get("debug") === "1" ? { debug: { ...diagnostics } } : {}) },
       {
         headers: {
           "Cache-Control": "public, s-maxage=60, stale-while-revalidate=30",
