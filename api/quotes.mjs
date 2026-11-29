@@ -32,17 +32,36 @@ function dayKey(timestamp, formatter) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+function dateMonthsEarlier(date, months) {
+  const target = new Date(`${date}T00:00:00Z`);
+  const day = target.getUTCDate();
+  target.setUTCDate(1);
+  target.setUTCMonth(target.getUTCMonth() - months);
+  const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day, lastDay));
+  return target.toISOString().slice(0, 10);
+}
+
+const performanceMonths = { "3m": 3, "6m": 6, "1y": 12, "3y": 36, "5y": 60, "10y": 120 };
+
+function setTenYearHistory(url) {
+  const start = new Date();
+  start.setUTCFullYear(start.getUTCFullYear() - 11);
+  url.searchParams.set("period1", String(Math.floor(start.getTime() / 1000)));
+  url.searchParams.set("period2", String(Math.floor(Date.now() / 1000) + 86400));
+  url.searchParams.set("interval", "1d");
+}
+
 async function getQuote(id) {
   const instrument = instruments[id];
   if (!instrument) return [id, null];
   try {
-    // A year of daily candles is enough to calculate 1D, 1W and YTD
-    // without manufacturing historical values.
+    // Ten years of daily candles support all selectable horizons when the
+    // instrument has that much history, without manufacturing returns.
     let payload;
     for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
       const url = new URL(`https://${host}/v8/finance/chart/${encodeURIComponent(instrument.ticker)}`);
-      url.searchParams.set("range", "1y");
-      url.searchParams.set("interval", "1d");
+      setTenYearHistory(url);
       const response = await fetch(url, {
         headers: {
           accept: "application/json",
@@ -63,8 +82,7 @@ async function getQuote(id) {
       for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
         const url = new URL(`https://${host}/v7/finance/spark`);
         url.searchParams.set("symbols", instrument.ticker);
-        url.searchParams.set("range", "1y");
-        url.searchParams.set("interval", "1d");
+        setTenYearHistory(url);
         const response = await fetch(url, {
           headers: {
             accept: "application/json",
@@ -102,6 +120,7 @@ async function getQuote(id) {
     const candles = timestamps
       .map((time, index) => ({ time: Number(time), close: Number(closes[index]) }))
       .filter((candle) => Number.isFinite(candle.time) && Number.isFinite(candle.close) && candle.close > 0);
+    if (!candles.length) return [id, null];
     const regularTime = Number(meta?.regularMarketTime) || Number(timestamps.at(-1)) || null;
     const timezone = meta?.exchangeTimezoneName || "UTC";
     const marketDayParts = new Intl.DateTimeFormat("en-US", {
@@ -121,12 +140,18 @@ async function getQuote(id) {
     const yearClose = [...candles].reverse().find((candle) =>
       dayKey(candle.time, marketDayParts) < `${marketYear}-01-01`
     )?.close;
+    const periodChanges = Object.fromEntries(Object.entries(performanceMonths).map(([period, months]) => {
+      const targetDate = dateMonthsEarlier(marketDay, months);
+      const base = [...candles].reverse().find((candle) => dayKey(candle.time, marketDayParts) <= targetDate)?.close;
+      return [`change${period}Percent`, percentFrom(base, price)];
+    }));
     return [id, {
       price,
       currency,
       changePercent,
       changeWeekPercent: percentFrom(weekClose, price),
       changeYtdPercent: percentFrom(yearClose, price),
+      ...periodChanges,
       timestamp: regularTime,
     }];
   } catch {
@@ -146,7 +171,7 @@ const troyOuncesPerKilogram = 32.1507465686;
 async function getMetalHistory(symbol) {
   const url = new URL("https://standardbullion.com/api/v1/market/history");
   url.searchParams.set("metal", symbol);
-  url.searchParams.set("range", "1y");
+  url.searchParams.set("range", "25y");
   const response = await fetch(url, {
     headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; PonsInversionesQuotes/1.0)" },
     signal: AbortSignal.timeout(7000),
@@ -163,8 +188,7 @@ async function getEuroUsdHistory() {
   for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
     try {
       const url = new URL(`https://${host}/v8/finance/chart/EURUSD%3DX`);
-      url.searchParams.set("range", "1y");
-      url.searchParams.set("interval", "1d");
+      setTenYearHistory(url);
       const response = await fetch(url, {
         headers: { accept: "application/json", "user-agent": "Mozilla/5.0 (compatible; PonsInversionesQuotes/1.0)" },
         signal: AbortSignal.timeout(7000),
@@ -241,12 +265,18 @@ async function getMetalQuotes(ids) {
         const value = base && isEuroPerKg ? convertedPrice(base) : base?.price;
         return percentFrom(value, currentPrice);
       };
+      const periodChanges = Object.fromEntries(Object.entries(performanceMonths).map(([period, months]) => {
+        const targetDate = dateMonthsEarlier(currentDate, months);
+        const base = [...points].reverse().find((point) => point.date <= targetDate);
+        return [`change${period}Percent`, pctFor(base)];
+      }));
       output[id] = {
         price: currentPrice,
         currency: details.currency,
         changePercent: pctFor(dayBase),
         changeWeekPercent: pctFor(weekBasePoint),
         changeYtdPercent: pctFor(yearBase),
+        ...periodChanges,
         timestamp: Math.floor(Date.parse(spotData.updated) / 1000) || null,
         source: "Standard Bullion",
       };

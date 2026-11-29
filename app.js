@@ -28,9 +28,18 @@ const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq'
 const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
 const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', vuaa: 'EUR', iwda: 'EUR', vfea: 'EUR', veua: 'EUR', vjpa: 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
 const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Standard Bullion', 'xau eur': 'Standard Bullion', xagusd: 'Standard Bullion', 'xag eur': 'Standard Bullion' };
+const performancePeriods = [
+  { id: '3m', label: '3 meses', short: '3M', quoteKey: 'change3mPercent' },
+  { id: '6m', label: '6 meses', short: '6M', quoteKey: 'change6mPercent' },
+  { id: '1y', label: '1 año', short: '1A', quoteKey: 'change1yPercent' },
+  { id: '3y', label: '3 años', short: '3A', quoteKey: 'change3yPercent' },
+  { id: '5y', label: '5 años', short: '5A', quoteKey: 'change5yPercent' },
+  { id: '10y', label: '10 años', short: '10A', quoteKey: 'change10yPercent' },
+];
 const $ = (selector) => document.querySelector(selector);
 let assets = read('mercurio-assets', defaultAssets);
 for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id)) assets.push(asset);
+let selectedPerformancePeriod = performancePeriods.find((period) => period.id === read('mercurio-performance-period', '3m')) || performancePeriods[0];
 let alertRules = read('mercurio-alerts', {});
 let alertState = read('mercurio-alert-state', {});
 let activeFilter = 'Todos';
@@ -96,7 +105,7 @@ function updateAssetPrices() {
     }
     price.innerHTML = `${formatPrice(quote.price)}<span class="asset-currency">${esc(quote.currency)} · ${sourceMarkup(quote.source)}</span>`;
     periods.forEach((cell) => {
-      const key = { '1D': 'changePercent', '1S': 'changeWeekPercent', YTD: 'changeYtdPercent' }[cell.dataset.period];
+      const key = { '1D': 'changePercent', '1S': 'changeWeekPercent', LONG: selectedPerformancePeriod.quoteKey }[cell.dataset.period];
       cell.innerHTML = `<small>${cell.dataset.period}</small>${pct(quote[key])}`;
     });
   });
@@ -118,6 +127,7 @@ async function loadMarketQuotes() {
         changePercent: keepLiveCrypto ? current.changePercent : (Number.isFinite(quote.changePercent) ? quote.changePercent : null),
         changeWeekPercent: Number.isFinite(quote.changeWeekPercent) ? quote.changeWeekPercent : null,
         changeYtdPercent: Number.isFinite(quote.changeYtdPercent) ? quote.changeYtdPercent : null,
+        ...Object.fromEntries(performancePeriods.map((period) => [period.quoteKey, Number.isFinite(quote[period.quoteKey]) ? quote[period.quoteKey] : null])),
         source: keepLiveCrypto ? current.source : (quote.source === 'Coinbase' ? `Coinbase · ${time}` : quote.source === 'Standard Bullion' ? quote.source : `Yahoo Finance · ${time}`),
       });
     }
@@ -174,11 +184,11 @@ function renderAssets() {
   $('#sidebar-alert-count').textContent = activeAlerts;
   const board = $('#asset-board');
   const groups = categoryOrder.map((category) => [category, matched.filter((asset) => asset.category === category)]).filter(([, items]) => items.length);
-  board.innerHTML = groups.map(([category, items]) => `<article class="asset-group"><div class="group-heading"><span class="group-title"><i class="category-icon">${categoryGlyph(category)}</i>${esc(category)}</span><span class="group-total">${items.length} ${items.length === 1 ? 'activo' : 'activos'}</span></div><div class="asset-table-head" aria-hidden="true"><span>Activo</span><span>Último precio</span><span>1D</span><span>1S</span><span>YTD</span><span></span></div>${items.map((asset) => {
+  board.innerHTML = groups.map(([category, items]) => `<article class="asset-group"><div class="group-heading"><span class="group-title"><i class="category-icon">${categoryGlyph(category)}</i>${esc(category)}</span><span class="group-total">${items.length} ${items.length === 1 ? 'activo' : 'activos'}</span></div><div class="asset-table-head" aria-hidden="true"><span>Activo</span><span>Último precio</span><span>1D</span><span>1S</span><span>${esc(selectedPerformancePeriod.short)}</span><span></span></div>${items.map((asset) => {
     const source = sourceNames[asset.id];
     const quote = liveQuotes[asset.id];
     const status = quote ? quote.source : source ? (marketRequestFinished ? 'fuente sin dato' : 'consultando') : 'fuente pendiente';
-    return `<div class="asset-row" data-id="${esc(asset.id)}"><div class="asset-main"><span class="asset-symbol-icon">${esc(initials(asset))}</span><span class="asset-name-wrap"><span class="asset-name">${esc(asset.name)}</span><span class="asset-symbol">${esc(asset.symbol)}</span></span></div><div class="asset-price">${quote ? formatPrice(quote.price) : 'n/d'}<span class="asset-currency">${esc(quote?.currency || asset.currency || '—')} · ${esc(status)}</span></div><div class="asset-changes"><span data-period="1D"><small>1D</small>${pct(quote?.changePercent)}</span><span data-period="1S"><small>1S</small>${pct(quote?.changeWeekPercent)}</span><span data-period="YTD"><small>YTD</small>${pct(quote?.changeYtdPercent)}</span></div><button class="row-alert" type="button" aria-label="Configurar alerta para ${esc(asset.name)}" data-alert="${esc(asset.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button></div>`;
+    return `<div class="asset-row" data-id="${esc(asset.id)}"><div class="asset-main"><span class="asset-symbol-icon">${esc(initials(asset))}</span><span class="asset-name-wrap"><span class="asset-name">${esc(asset.name)}</span><span class="asset-symbol">${esc(asset.symbol)}</span></span></div><div class="asset-price">${quote ? formatPrice(quote.price) : 'n/d'}<span class="asset-currency">${esc(quote?.currency || asset.currency || '—')} · ${esc(status)}</span></div><div class="asset-changes"><span data-period="1D"><small>1D</small>${pct(quote?.changePercent)}</span><span data-period="1S"><small>1S</small>${pct(quote?.changeWeekPercent)}</span><span data-period="LONG"><small>${esc(selectedPerformancePeriod.short)}</small>${pct(quote?.[selectedPerformancePeriod.quoteKey])}</span></div><button class="row-alert" type="button" aria-label="Configurar alerta para ${esc(asset.name)}" data-alert="${esc(asset.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button></div>`;
   }).join('')}</article>`).join('');
   $('#empty-state').classList.toggle('hidden', matched.length > 0);
   board.classList.toggle('hidden', matched.length === 0);
@@ -291,6 +301,12 @@ $('#mobile-add').addEventListener('click', () => $('#asset-dialog').showModal())
 $('#asset-form').addEventListener('submit', saveAsset);
 $('#alert-form').addEventListener('submit', saveAlert);
 $('#search').addEventListener('input', renderAssets);
+$('#performance-period').value = selectedPerformancePeriod.id;
+$('#performance-period').addEventListener('change', (event) => {
+  selectedPerformancePeriod = performancePeriods.find((period) => period.id === event.target.value) || performancePeriods[0];
+  localStorage.setItem('mercurio-performance-period', JSON.stringify(selectedPerformancePeriod.id));
+  renderAssets();
+});
 $('#data-info').addEventListener('click', openInfo);
 $('#market-info').addEventListener('click', openInfo);
 $('#footer-info').addEventListener('click', openInfo);

@@ -154,6 +154,8 @@ h2 { margin: 0; color: var(--ink-strong); font-size: 19px; font-weight: 670; let
 .filter-chip { min-height: 32px; flex: 0 0 auto; padding: 0 11px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #74847d; font-size: 10px; font-weight: 620; }
 .filter-chip:hover { background: #eaf2ed; color: #315c48; }
 .filter-chip.active { border-color: #c8dfd0; background: #e8f3ec; color: #2b6749; }
+.period-filter { display: flex; flex: 0 0 auto; align-items: center; gap: 7px; color: #74847d; font-size: 9px; font-weight: 700; }
+.period-filter select { min-height: 34px; padding: 0 26px 0 9px; border: 1px solid #dfe7e2; border-radius: 7px; background: #fff; color: #315c48; font-family: inherit; font-size: 10px; font-weight: 650; }
 .table-help { flex: 0 0 auto; color: #829189; font-size: 9px; }
 .asset-board { display: grid; gap: 14px; }
 .asset-group { min-width: 0; overflow: hidden; border: 1px solid #e1e8e4; border-radius: 11px; background: #fff; box-shadow: var(--shadow); }
@@ -323,6 +325,8 @@ footer button:hover { text-decoration: underline; }
   .watchlist-toolbar { display: block; min-height: 0; margin: 8px 0 11px; }
   .filter-row { gap: 5px; margin: 0 -2px; padding: 6px 2px; }
   .filter-chip { min-height: 34px; padding: 0 10px; font-size: 10px; }
+  .period-filter { justify-content: space-between; margin: 4px 2px 7px; font-size: 10px; }
+  .period-filter select { min-width: 155px; min-height: 38px; }
   .table-help { display: block; padding: 1px 2px 0; font-size: 9px; }
   .asset-board { gap: 10px; }
   .asset-group { border-radius: 10px; }
