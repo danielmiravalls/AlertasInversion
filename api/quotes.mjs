@@ -52,7 +52,8 @@ async function getQuote(id) {
       });
       if (!response.ok) continue;
       const candidate = await response.json();
-      if (candidate?.chart?.result?.[0]?.meta?.regularMarketPrice) {
+      const meta = candidate?.chart?.result?.[0]?.meta;
+      if (Number.isFinite(Number(meta?.regularMarketPrice)) && meta?.currency === instrument.currency) {
         payload = candidate;
         break;
       }
@@ -72,7 +73,7 @@ async function getQuote(id) {
         });
         if (!response.ok) continue;
         const spark = (await response.json())?.spark?.result?.[0]?.response?.[0];
-        if (!spark?.meta?.regularMarketPrice) continue;
+        if (!Number.isFinite(Number(spark?.meta?.regularMarketPrice)) || spark.meta.currency !== instrument.currency) continue;
         payload = {
           chart: {
             result: [{
