@@ -57,6 +57,34 @@ async function getQuote(id) {
         break;
       }
     }
+    if (!payload) {
+      for (const host of ["query1.finance.yahoo.com", "query2.finance.yahoo.com"]) {
+        const url = new URL(`https://${host}/v7/finance/spark`);
+        url.searchParams.set("symbols", instrument.ticker);
+        url.searchParams.set("range", "1y");
+        url.searchParams.set("interval", "1d");
+        const response = await fetch(url, {
+          headers: {
+            accept: "application/json",
+            "user-agent": "Mozilla/5.0 (compatible; PonsInversionesQuotes/1.0)",
+          },
+          signal: AbortSignal.timeout(7000),
+        });
+        if (!response.ok) continue;
+        const spark = (await response.json())?.spark?.result?.[0]?.response?.[0];
+        if (!spark?.meta?.regularMarketPrice) continue;
+        payload = {
+          chart: {
+            result: [{
+              meta: spark.meta,
+              timestamp: spark.timestamp,
+              indicators: { quote: [{ close: spark.indicators?.quote?.[0]?.close || [] }] },
+            }],
+          },
+        };
+        break;
+      }
+    }
     if (!payload) return [id, null];
     const result = payload?.chart?.result?.[0];
     const meta = result?.meta;

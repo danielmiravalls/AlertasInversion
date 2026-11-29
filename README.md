@@ -18,7 +18,7 @@ Abre `index.html` en un navegador. La lista y las reglas se guardan en el almace
 
 - Yahoo Finance se consulta para acciones, ETF, índices y EUR/USD. El panel calcula variaciones 1D, 1S y YTD con el histórico diario disponible; el mercado puede publicar los datos con retraso.
 - Coinbase suministra el precio cripto en directo; Yahoo Finance completa las variaciones históricas 1D, 1S y YTD.
-- Standard Bullion suministra el spot y los cierres históricos diarios de los metales; el endpoint Yahoo Finance `query2` sirve de respaldo si `query1` no devuelve el índice Euro Stoxx 50.
+- Standard Bullion suministra el spot y los cierres históricos diarios de los metales; Yahoo Finance usa `query2` y la ruta Spark como respaldo si su endpoint principal no devuelve un índice.
 - Las alertas de precio y variación se comprueban mientras la página está abierta. Las notificaciones del navegador requieren permiso. Para alertar con la página cerrada hace falta un servicio push en segundo plano.
 - La lista y las reglas se guardan en el navegador actual; todavía no se sincronizan entre dispositivos.
 
