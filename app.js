@@ -5,15 +5,10 @@ const defaultAssets = [
   { id: 'spcx', name: 'SpaceX', symbol: 'SPCX', category: 'Acciones', currency: 'USD' },
   { id: 'lly', name: 'Eli Lilly', symbol: 'LLY', category: 'Acciones', currency: 'USD' },
   { id: 'jnj', name: 'Johnson & Johnson', symbol: 'JNJ', category: 'Acciones', currency: 'USD' },
-  { id: 'vuaa', name: 'Vanguard S&P 500', symbol: 'IE00BFMXXD54', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-us500-fund', name: 'Vanguard U.S. 500 Stock Index', symbol: 'IE0032620787', category: 'Fondos y ETF', currency: 'EUR' },
-  { id: 'iwda', name: 'iShares MSCI World', symbol: 'IE00B4L5Y983', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'fidelity-world-fund', name: 'Fidelity MSCI World', symbol: 'IE00BYX5NX33', category: 'Fondos y ETF', currency: 'EUR' },
-  { id: 'vfea', name: 'Vanguard Emergentes', symbol: 'IE00BK5BR733', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-em-fund', name: 'Vanguard Emergentes (fondo)', symbol: 'IE0031786142', category: 'Fondos y ETF', currency: 'EUR' },
-  { id: 'veua', name: 'Vanguard Europa', symbol: 'IE00BK5BQX27', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-europe-fund', name: 'Vanguard Europa (fondo)', symbol: 'IE0007987690', category: 'Fondos y ETF', currency: 'EUR' },
-  { id: 'vjpa', name: 'Vanguard Japón', symbol: 'IE00BFMXYX26', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-japan-fund', name: 'Vanguard Japón (fondo)', symbol: 'IE0007281425', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'btc', name: 'Bitcoin', symbol: 'BTC/USD', category: 'Cripto', currency: 'USD' },
   { id: 'btc-eur', name: 'Bitcoin', symbol: 'BTC/EUR', category: 'Cripto', currency: 'EUR' },
@@ -31,7 +26,7 @@ const defaultAssets = [
 ];
 const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq', 'USD'], ['IBEX 35', 'ibex', 'EUR'], ['Euro Stoxx 50', 'stoxx', 'EUR']];
 const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
-const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', vuaa: 'EUR', 'vanguard-us500-fund': 'EUR', iwda: 'EUR', 'fidelity-world-fund': 'EUR', vfea: 'EUR', 'vanguard-em-fund': 'EUR', veua: 'EUR', 'vanguard-europe-fund': 'EUR', vjpa: 'EUR', 'vanguard-japan-fund': 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
+const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', 'vanguard-us500-fund': 'EUR', 'fidelity-world-fund': 'EUR', 'vanguard-em-fund': 'EUR', 'vanguard-europe-fund': 'EUR', 'vanguard-japan-fund': 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
 const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Standard Bullion', 'xau eur': 'Standard Bullion', xagusd: 'Standard Bullion', 'xag eur': 'Standard Bullion' };
 const performancePeriods = [
   { id: '3m', label: '3 meses', short: '3M', quoteKey: 'change3mPercent' },
@@ -44,11 +39,24 @@ const performancePeriods = [
 const $ = (selector) => document.querySelector(selector);
 let assets = read('mercurio-assets', defaultAssets);
 const storedAssetCount = assets.length;
+const retiredEtfIds = new Set(['vuaa', 'iwda', 'vfea', 'veua', 'vjpa']);
+let removedRetiredAssets = false;
+assets = assets.filter((asset) => {
+  if (!retiredEtfIds.has(asset.id)) return true;
+  removedRetiredAssets = true;
+  return false;
+});
 for (const asset of defaultAssets) if (!assets.some((saved) => saved.id === asset.id)) assets.push(asset);
 let selectedPerformancePeriod = performancePeriods.find((period) => period.id === read('mercurio-performance-period', '3m')) || performancePeriods[0];
 let alertRules = read('mercurio-alerts', {});
 let alertState = read('mercurio-alert-state', {});
-if (assets.length !== storedAssetCount) persist();
+for (const id of retiredEtfIds) {
+  if (Object.hasOwn(alertRules, id)) { delete alertRules[id]; removedRetiredAssets = true; }
+  for (const key of Object.keys(alertState)) {
+    if (key.startsWith(`${id}:`)) { delete alertState[key]; removedRetiredAssets = true; }
+  }
+}
+if (assets.length !== storedAssetCount || removedRetiredAssets) persist();
 let activeFilter = 'Todos';
 let editingAsset = null;
 let marketRequestFinished = false;

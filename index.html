@@ -22,7 +22,7 @@
         <nav class="sidebar-nav" aria-label="Secciones">
           <a href="#inicio" class="active"><span class="nav-icon">⌂</span><span>Resumen</span><i></i></a>
           <a href="#market-overview"><span class="nav-icon">◫</span><span>Mercados</span></a>
-          <a href="#watchlist-section"><span class="nav-icon">◉</span><span>Mi seguimiento</span><b id="sidebar-asset-count">29</b></a>
+          <a href="#watchlist-section"><span class="nav-icon">◉</span><span>Mi seguimiento</span><b id="sidebar-asset-count">24</b></a>
           <button type="button" id="sidebar-alerts"><span class="nav-icon">⌁</span><span>Alertas</span><b id="sidebar-alert-count">0</b></button>
         </nav>
 
@@ -50,7 +50,7 @@
           </section>
 
           <section class="summary-grid" aria-label="Resumen de seguimiento">
-            <article class="summary-card summary-assets"><div class="summary-top"><span class="card-label">ACTIVOS EN SEGUIMIENTO</span><span class="summary-icon">◉</span></div><div class="summary-value" id="asset-count">29</div><div class="summary-foot">Instrumentos en tu lista</div><div class="summary-accent" aria-hidden="true"></div></article>
+            <article class="summary-card summary-assets"><div class="summary-top"><span class="card-label">ACTIVOS EN SEGUIMIENTO</span><span class="summary-icon">◉</span></div><div class="summary-value" id="asset-count">24</div><div class="summary-foot">Instrumentos en tu lista</div><div class="summary-accent" aria-hidden="true"></div></article>
             <article class="summary-card summary-alerts"><div class="summary-top"><span class="card-label">ALERTAS ACTIVAS</span><span class="summary-icon">⌁</span></div><div class="summary-value" id="alert-count">0</div><div class="summary-foot">Reglas configuradas por ti</div><button class="inline-link" type="button" id="alert-guide">Configurar alertas <span>→</span></button></article>
             <article class="summary-card summary-portfolio"><div class="summary-top"><span class="card-label">COTIZACIONES RECIBIDAS</span><span class="summary-icon">↻</span></div><div class="summary-value" id="quote-count">0</div><div class="summary-foot">Precios consultados en este dispositivo</div></article>
           </section>
@@ -61,7 +61,7 @@
           </section>
 
           <section class="watchlist-section" id="watchlist-section">
-            <div class="watchlist-title-row"><div class="section-heading"><div class="heading-title"><span class="section-kicker">02</span><div><p class="eyebrow">TU CARTERA DE OBSERVACIÓN</p><h2>Activos seguidos <span class="count-badge" id="visible-count">29</span></h2></div></div></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Buscar activo o símbolo" aria-label="Buscar activo" /><kbd>/</kbd></label></div>
+            <div class="watchlist-title-row"><div class="section-heading"><div class="heading-title"><span class="section-kicker">02</span><div><p class="eyebrow">TU CARTERA DE OBSERVACIÓN</p><h2>Activos seguidos <span class="count-badge" id="visible-count">24</span></h2></div></div></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Buscar activo o símbolo" aria-label="Buscar activo" /><kbd>/</kbd></label></div>
             <div class="watchlist-toolbar"><div class="filter-row" role="group" aria-label="Filtrar por categoría" id="filters"></div><label class="period-filter" for="performance-period"><span>Variación</span><select id="performance-period" aria-label="Periodo de variación aplicado a todos los activos"><option value="3m">3 meses</option><option value="6m">6 meses</option><option value="1y">1 año</option><option value="3y">3 años</option><option value="5y">5 años</option><option value="10y">10 años</option></select></label><span class="table-help">El periodo se aplica a todas las categorías</span></div>
             <section id="tv-charts" class="tv-chart-grid" aria-label="Gráficos de fondos y ETF"></section>
             <div class="asset-board" id="asset-board"></div>
@@ -84,7 +84,7 @@
 
     <nav class="mobile-nav" aria-label="Navegación principal"><a class="active" href="#inicio"><span>⌂</span>Resumen</a><a href="#watchlist-section"><span>◉</span>Activos</a><a href="#market-overview"><span>◫</span>Mercados</a><button id="mobile-add" type="button"><span>＋</span>Añadir</button><button id="mobile-alerts" type="button"><span>⌁</span>Alertas</button></nav>
     <div id="toast-region" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
-    <script src="app.js?v=20261130a" defer></script>
+    <script src="app.js?v=20261130b" defer></script>
     <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});</script>
   </body>
 </html>
