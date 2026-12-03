@@ -1,4 +1,4 @@
-const CACHE = 'mercurio-shell-v15';
+const CACHE = 'mercurio-shell-v16';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

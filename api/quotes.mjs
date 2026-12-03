@@ -14,6 +14,7 @@ const instruments = {
   "vanguard-em-fund": { ticker: "0P000060MS.F", currency: "EUR" },
   "vanguard-europe-fund": { ticker: "0P00000RQ8.F", currency: "EUR" },
   "vanguard-japan-fund": { ticker: "0P00001QSE.F", currency: "EUR" },
+  "ishares-sp500-healthcare": { ticker: "IUHC.L", currency: "USD" },
   eurusd: { ticker: "EURUSD=X", currency: "USD" },
   btc: { ticker: "BTC-USD", currency: "USD" },
   "btc-eur": { ticker: "BTC-EUR", currency: "EUR" },

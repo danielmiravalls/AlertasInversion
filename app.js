@@ -10,6 +10,7 @@ const defaultAssets = [
   { id: 'vanguard-em-fund', name: 'Vanguard Emergentes (fondo)', symbol: 'IE0031786142', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-europe-fund', name: 'Vanguard Europa (fondo)', symbol: 'IE0007987690', category: 'Fondos y ETF', currency: 'EUR' },
   { id: 'vanguard-japan-fund', name: 'Vanguard Japón (fondo)', symbol: 'IE0007281425', category: 'Fondos y ETF', currency: 'EUR' },
+  { id: 'ishares-sp500-healthcare', name: 'iShares S&P 500 Health Care', symbol: 'IE00B43HR379', category: 'Fondos y ETF', currency: 'USD' },
   { id: 'btc', name: 'Bitcoin', symbol: 'BTC/USD', category: 'Cripto', currency: 'USD' },
   { id: 'btc-eur', name: 'Bitcoin', symbol: 'BTC/EUR', category: 'Cripto', currency: 'EUR' },
   { id: 'eth-usd', name: 'Ethereum', symbol: 'ETH/USD', category: 'Cripto', currency: 'USD' },
@@ -26,7 +27,7 @@ const defaultAssets = [
 ];
 const initialMarkets = [['S&P 500', 'spx', 'USD'], ['Nasdaq Composite', 'nasdaq', 'USD'], ['IBEX 35', 'ibex', 'EUR'], ['Euro Stoxx 50', 'stoxx', 'EUR']];
 const categoryOrder = ['Acciones', 'Fondos y ETF', 'Cripto', 'Metales', 'Índices', 'Divisas', 'Otros'];
-const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', 'vanguard-us500-fund': 'EUR', 'fidelity-world-fund': 'EUR', 'vanguard-em-fund': 'EUR', 'vanguard-europe-fund': 'EUR', 'vanguard-japan-fund': 'EUR', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
+const marketQuoteCurrencies = { aapl: 'USD', msft: 'USD', nvda: 'USD', spcx: 'USD', lly: 'USD', jnj: 'USD', 'vanguard-us500-fund': 'EUR', 'fidelity-world-fund': 'EUR', 'vanguard-em-fund': 'EUR', 'vanguard-europe-fund': 'EUR', 'vanguard-japan-fund': 'EUR', 'ishares-sp500-healthcare': 'USD', spx: 'USD', nasdaq: 'USD', ibex: 'EUR', stoxx: 'EUR', eurusd: 'USD' };
 const sourceNames = { ...Object.fromEntries(Object.keys(marketQuoteCurrencies).map((id) => [id, 'Yahoo Finance'])), 'btc': 'Coinbase', 'btc-eur': 'Coinbase', 'eth-usd': 'Coinbase', 'eth-eur': 'Coinbase', xauusd: 'Standard Bullion', 'xau eur': 'Standard Bullion', xagusd: 'Standard Bullion', 'xag eur': 'Standard Bullion' };
 const performancePeriods = [
   { id: '3m', label: '3 meses', short: '3M', quoteKey: 'change3mPercent' },
